@@ -1,10 +1,11 @@
 import { Metadata } from "next"
 import { ScrollReveal } from "@/components/animations/scroll-reveal"
-import { BookOpen, Calendar, ArrowRight, TrendingUp } from "lucide-react"
+import { Calendar, ArrowRight, TrendingUp } from "lucide-react"
 import Link from "next/link"
 import Image from "next/image"
 import { formatDate, getAllPosts } from "@/lib/blog-posts"
 import { Breadcrumbs } from "@/components/seo/json-ld"
+import { ParticleMorph } from "@/components/motion/particle-morph"
 
 export const metadata: Metadata = {
   title: "Blog – Child Safety & Digital Wellness Insights",
@@ -49,16 +50,19 @@ export default function BlogPage() {
       <Breadcrumbs items={[{ name: "Blog", path: "/blog" }]} />
     <div>
       {/* Hero Header */}
-      <section className="pt-32 pb-16 md:pt-40 md:pb-24 bg-gradient-to-br from-blueLight/15 via-background to-orangeLight/10">
-        <div className="container mx-auto px-6">
+      <section className="relative overflow-hidden bg-white pt-32 pb-16 md:pt-40 md:pb-20">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(45%_50%_at_50%_15%,rgba(255,217,138,0.3),transparent_70%)]" />
+        <div className="container relative mx-auto px-6">
           <div className="max-w-4xl mx-auto text-center">
             <ScrollReveal>
-              <div className="flex justify-center mb-6">
-                <div className="p-4 bg-blue-primary/10 rounded-full">
-                  <BookOpen className="h-12 w-12 text-blue-primary" />
-                </div>
-              </div>
-              <h1 className="text-4xl md:text-5xl font-bold mb-4">SlateMate Blog</h1>
+              <ParticleMorph
+                scenes={[{ shape: "book" }, { shape: "phone" }, { shape: "family" }]}
+                tone={1}
+                density={4.5}
+                className="mx-auto mb-4 h-[180px] w-full max-w-sm md:h-[220px]"
+                label="Dots drawing a book, a phone and a family"
+              />
+              <h1 className="text-4xl md:text-6xl font-semibold tracking-tight mb-4">The SlateMate <span className="grad-text">journal</span></h1>
               <p className="text-lg text-foreground/70 max-w-2xl mx-auto">
                 Stories, insights, and research about child digital safety, AI for good, and building a safer internet for the next generation.
               </p>
@@ -167,13 +171,13 @@ export default function BlogPage() {
 
                     {/* Category Badge */}
                     <div className="mb-3">
-                      <span className="inline-block px-3 py-1 bg-blue-primary/10 text-blue-primary text-xs font-semibold rounded-full">
+                      <span className="inline-block px-3 py-1 bg-blue-primary/10 text-signal text-xs font-semibold rounded-full">
                         {post.category}
                       </span>
                     </div>
 
                     {/* Title */}
-                    <h3 className="text-xl font-bold mb-2 text-foreground group-hover:text-blue-primary transition-colors">
+                    <h3 className="text-xl font-bold mb-2 text-foreground group-hover:text-signal transition-colors">
                       {post.cardTitle}
                     </h3>
 
@@ -193,7 +197,7 @@ export default function BlogPage() {
                         <Calendar className="h-3 w-3" />
                         <time dateTime={post.date}>{formatDate(post.date)}</time>
                       </div>
-                      <div className="flex items-center gap-1 text-blue-primary text-sm font-medium group-hover:gap-2 transition-all">
+                      <div className="flex items-center gap-1 text-signal text-sm font-medium group-hover:gap-2 transition-all">
                         <span>Read More</span>
                         <ArrowRight className="h-4 w-4" />
                       </div>

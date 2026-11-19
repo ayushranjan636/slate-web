@@ -5,28 +5,28 @@
 @layer base {
   :root {
     --background: 0 0% 100%;
-    --foreground: 0 0% 0%;
+    --foreground: 0 0% 4%;
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 0%;
+    --card-foreground: 212 30% 17%;
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 0%;
-    --primary: 0 0% 100%;
-    --primary-foreground: 0 0% 0%;
-    --secondary: 30 95% 68%;
-    --secondary-foreground: 0 0% 0%;
-    --accent: 225 99% 70%;
-    --accent-foreground: 0 0% 0%;
-    --destructive: 0 84.2% 60.2%;
+    --popover-foreground: 212 30% 17%;
+    --primary: 0 0% 4%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 36 92% 68%;
+    --secondary-foreground: 0 0% 4%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 0 0% 4%;
+    --destructive: 355 77% 56%;
     --destructive-foreground: 0 0% 100%;
     --muted: 210 40% 96.1%;
-    --muted-foreground: 0 0% 40%;
+    --muted-foreground: 214 12% 41%;
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
-    --ring: 225 99% 70%;
+    --ring: 32 85% 55%;
     --radius: 1rem;
     --orange-light: 30 95% 68%;
-    --blue-primary: 225 99% 70%;
-    --blue-light: 213 93% 78%;
+    --blue-primary: 36 92% 68%;
+    --blue-light: 40 100% 77%;
   }
 }
 
@@ -36,6 +36,9 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+  h1, h2, h3 {
+    letter-spacing: -0.01em;
   }
 }
 
@@ -302,3 +305,192 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------- eRaksha web design system ---------- */
+
+/* Sticker style from the Kids app: ink outline + offset ink shadow */
+.sticker {
+  box-shadow: 0 18px 40px -20px rgba(30, 42, 56, 0.35);
+}
+.sticker-press {
+  transition: transform 300ms cubic-bezier(0.2, 0, 0, 1), box-shadow 300ms cubic-bezier(0.2, 0, 0, 1);
+}
+.sticker-press:hover {
+  transform: translateY(-2px);
+}
+.sticker-press:active {
+  transform: translateY(0);
+}
+
+/* Family switch: page colour fades like the app's sunrise / sunset switch */
+.family-stage {
+  transition: background-color 700ms cubic-bezier(0.2, 0, 0, 1), color 700ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Contour lines drift very slowly while on screen */
+@keyframes contour-drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(-6%); }
+}
+.contour-drift {
+  animation: contour-drift 18s ease-in-out infinite alternate;
+}
+
+/* Sun rays turn slowly */
+@keyframes sun-turn {
+  to { transform: rotate(360deg); }
+}
+.sun-turn {
+  animation: sun-turn 40s linear infinite;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+/* Phones swap with the emphasized-decelerate "enter" curve */
+@keyframes phone-in {
+  from { opacity: 0; transform: translateY(28px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.phone-in {
+  animation: phone-in 450ms cubic-bezier(0.05, 0.7, 0.1, 1) both;
+}
+
+/* Horizontal screenshot rail */
+.rail {
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.rail::-webkit-scrollbar { display: none; }
+.rail > * { scroll-snap-align: start; }
+
+/* ---------- Motion (SlateMate) ---------- */
+@keyframes hero-swap {
+  from { opacity: 0; transform: translateY(10px); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+.hero-swap { animation: hero-swap 600ms cubic-bezier(0.05, 0.7, 0.1, 1) both; }
+
+@keyframes hero-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.hero-float { animation: hero-float 7s ease-in-out infinite; }
+
+/* Auto-scrolling screen strip */
+@keyframes strip {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.strip-track { animation: strip 60s linear infinite; width: max-content; }
+.strip:hover .strip-track { animation-play-state: paused; }
+
+/* Short-video feed motion graphic */
+@keyframes feed-scroll {
+  0% { transform: translateY(0); }
+  45% { transform: translateY(-50%); }
+  100% { transform: translateY(-50%); }
+}
+@keyframes feed-fade {
+  0%, 44% { opacity: 1; }
+  52%, 92% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes calm-in {
+  0%, 48% { opacity: 0; transform: translateY(12px); }
+  56%, 90% { opacity: 1; transform: none; }
+  98%, 100% { opacity: 0; transform: none; }
+}
+@keyframes toggle-knob {
+  0%, 42% { transform: translateX(0); }
+  48%, 94% { transform: translateX(20px); }
+  100% { transform: translateX(0); }
+}
+@keyframes toggle-track {
+  0%, 42% { background-color: #CBD5E1; }
+  48%, 94% { background-color: #5C8BFC; }
+  100% { background-color: #CBD5E1; }
+}
+@keyframes tap {
+  0%, 38% { opacity: 0; transform: scale(0.6); }
+  44% { opacity: 0.9; transform: scale(1); }
+  50%, 100% { opacity: 0; transform: scale(1.6); }
+}
+.feed-scroll { animation: feed-scroll 9s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+.feed-fade { animation: feed-fade 9s ease-in-out infinite; }
+.calm-in { animation: calm-in 9s cubic-bezier(0.05, 0.7, 0.1, 1) infinite; }
+.toggle-knob { animation: toggle-knob 9s cubic-bezier(0.2, 0, 0, 1) infinite; }
+.toggle-track { animation: toggle-track 9s cubic-bezier(0.2, 0, 0, 1) infinite; }
+.tap-ring { animation: tap 9s ease-out infinite; }
+
+/* Pairing code digits */
+@keyframes digit-in {
+  0%, 8% { opacity: 0; transform: translateY(6px); }
+  14%, 86% { opacity: 1; transform: none; }
+  94%, 100% { opacity: 0; transform: none; }
+}
+.digit { animation: digit-in 6s cubic-bezier(0.05, 0.7, 0.1, 1) infinite; }
+@keyframes dash-flow { to { stroke-dashoffset: -24; } }
+.dash-flow { animation: dash-flow 1.2s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-swap, .hero-float, .strip-track, .feed-scroll, .feed-fade, .toggle-knob, .toggle-track, .tap-ring, .digit, .dash-flow, .contour-drift {
+    animation: none !important;
+  }
+  .calm-in { animation: none !important; opacity: 1; }
+  .feed-fade { opacity: 0.25; }
+  .motion-only { display: none !important; }
+}
+.static-only { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .static-only { display: inline; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .toggle-knob { transform: translateX(20px); }
+  .toggle-track { background-color: #5C8BFC; }
+}
+/* Schools: dot travelling along the pilot timeline */
+@keyframes pilot-dot {
+  0%, 12% { left: 0%; }
+  25%, 37% { left: calc(25% + 0.5rem); }
+  50%, 62% { left: calc(50% + 1rem); }
+  75%, 100% { left: calc(75% + 1.5rem); }
+}
+.pilot-dot { animation: pilot-dot 8s cubic-bezier(0.65, 0, 0.35, 1) infinite; margin-left: 5px; }
+@media (prefers-reduced-motion: reduce) { .pilot-dot { animation: none; } }
+
+/* ---------- Bright gradients ---------- */
+/* ---- SlateMate warm gradient (honey → orange → flame). Nothing else is coloured. ---- */
+.grad-text {
+  background: linear-gradient(100deg, #F9BD60 0%, #EE8A2A 55%, #DB6A1A 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.grad-text-warm { background: linear-gradient(100deg, #F9BD60 0%, #EE8A2A 70%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+/* primary button: logo black; a warm sheen passes over it on hover */
+.grad-btn {
+  position: relative;
+  overflow: hidden;
+  background: #0B0B0B;
+  color: #fff;
+  isolation: isolate;
+}
+.grad-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(100deg, #F9BD60, #EE8A2A);
+  transform: translateX(-101%);
+  transition: transform 450ms cubic-bezier(.2,.8,.2,1);
+}
+.grad-btn:hover::before, .grad-btn:focus-visible::before { transform: translateX(0); }
+.grad-btn:hover { color: #0B0B0B; background: #0B0B0B; }
+.grad-parent { background: #0B0B0B; }
+.grad-kid { background: linear-gradient(135deg, #FFD98A 0%, #F9BD60 45%, #EE8A2A 100%); }
+.grad-border { border: 1px solid #E8E6E1; background: #fff; }
+.grad-rule { background: linear-gradient(90deg, #F9BD60, #EE8A2A); }
+/* fine wave lines, like the eRaksha app icons */
+@keyframes wave-drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.wave-drift { animation: wave-drift 28s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .wave-drift { animation: none; } }

@@ -39,7 +39,7 @@ export function MobileCtaBar() {
           target="_blank"
           rel="noopener noreferrer"
           tabIndex={visible ? 0 : -1}
-          className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#25D366] py-3 text-sm font-semibold text-white"
+          className="flex flex-1 items-center justify-center gap-2 rounded-full bg-[#25D366] py-3 text-sm font-semibold text-white"
         >
           <MessageCircle className="h-4 w-4" aria-hidden="true" />
           WhatsApp us
@@ -48,7 +48,7 @@ export function MobileCtaBar() {
           <button
             type="button"
             tabIndex={visible ? 0 : -1}
-            className="flex-1 rounded-xl bg-gradient-to-r from-bluePrimary to-electric py-3 text-sm font-semibold text-white"
+            className="flex-1 rounded-full bg-ink py-3 text-sm font-semibold text-white"
           >
             Join Waitlist
           </button>

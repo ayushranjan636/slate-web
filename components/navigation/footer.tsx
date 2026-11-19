@@ -115,6 +115,14 @@ export function Footer() {
               </li>
               <li>
                 <Link
+                  href="/schools"
+                  className="text-primary-foreground/70 hover:text-primary-foreground transition-colors"
+                >
+                  For Schools
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/pricing"
                   className="text-primary-foreground/70 hover:text-primary-foreground transition-colors"
                 >
@@ -166,6 +174,14 @@ export function Footer() {
                   className="text-primary-foreground/70 hover:text-primary-foreground transition-colors"
                 >
                   Careers
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/resources"
+                  className="text-primary-foreground/70 hover:text-primary-foreground transition-colors"
+                >
+                  Resources
                 </Link>
               </li>
               <li>

@@ -151,7 +151,7 @@ export default function ComparePage() {
           </div>
 
           <div className="rounded-2xl bg-gradient-to-br from-bluePrimary via-electric to-blueLight p-10 text-center text-white">
-            <h2 className="text-2xl font-bold mb-3">Try eRaksha free from 14th November 2026</h2>
+            <h2 className="text-2xl font-bold mb-3">Be first to try eRaksha on Google Play</h2>
             <p className="opacity-90 mb-6">Join the waitlist for early access. Free forever, or Premium at ₹349/month per child.</p>
             <div className="flex flex-col sm:flex-row justify-center gap-4">
               <WaitlistModal>

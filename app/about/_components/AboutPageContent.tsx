@@ -1,454 +1,338 @@
-"use client"
-
 import Link from "next/link"
 import Image from "next/image"
-import { ScrollReveal } from "@/components/animations/scroll-reveal"
-import { TiltCard } from "@/components/ui/tilt-card"
+import type { ReactNode } from "react"
+import { ArrowRight, ArrowUpRight, Mail, Phone } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { ArrowRight } from "lucide-react"
+import { ParticleMorph } from "@/components/motion/particle-morph"
+import { ParticlePortrait } from "@/components/motion/particle-portrait"
+import { LogoWaves } from "@/components/motion/logo-waves"
+import { Reveal, ChapterMark } from "@/components/motion/reveal"
+
+const team = [
+  {
+    name: "Ayush Ranjan",
+    role: "Founder & CEO",
+    bio: "Entrepreneur and IIT Madras (Nirmaan) fellow focusing on child digital wellbeing and AI safety. Contributing toward the vision of Viksit Bharat 2047.",
+    image: "/ayush.jpg",
+  },
+  {
+    name: "Prabhat Ranjan",
+    role: "CTO",
+    bio: "Founding Engineer at WiserStack & former developer at Dobby Ads. Focused on building scalable, secure technology infrastructure and ethical AI systems.",
+    image: "/prabhat.jpg",
+  },
+  {
+    name: "Drushti Surkar",
+    role: "CPO",
+    bio: "Growth Marketer building AI workflows, automation systems, and applied ML models. Expert in product positioning and driving real-world user adoption.",
+    image: "/Drushti.jpg",
+  },
+]
+
+const advisors = [
+  {
+    name: "Jeyappria Dhevi",
+    role: "Mentor",
+    bio: "CEO of Kodate Services and Principal at Kriyative International School. Top 100 Women Transforming India (2019) and IIT Madras MBA Alumnus.",
+    image: "/Jayapriya.jpg",
+  },
+  {
+    name: "Pranali Joshi",
+    role: "Advisor",
+    bio: "Founder of Prakriya by Pranali with over 8 years of experience in Child Counseling. Has provided 5,000+ sessions focused on women and child well-being.",
+    image: "/Pranalyi.jpg",
+  },
+]
+
+const values = [
+  { title: "Innovation", description: "We continuously push the boundaries of what's possible in educational technology." },
+  { title: "Safety", description: "We prioritize student safety and data privacy in every decision we make." },
+  { title: "Accessibility", description: "We believe quality education should be accessible to students of all backgrounds." },
+  { title: "Personalization", description: "We recognize that every student learns differently and tailor our approach accordingly." },
+  { title: "Collaboration", description: "We work closely with educators, parents, and students to create the best possible tools." },
+  { title: "Impact", description: "We measure our success by the positive difference we make in students' educational outcomes." },
+]
+
+const partners = [
+  { src: "/iitmic_logo.jpg", alt: "IIT Madras Incubation Cell" },
+  { src: "/IITMRP_logo.jpeg", alt: "IIT Madras Research Park" },
+  { src: "/nirmaan.png", alt: "Nirmaan Pre-Incubator, IIT Madras" },
+  { src: "/Amazon-Web-Services-AWS-Logo.png", alt: "AWS EdTech Startup Program" },
+  { src: "/cfi.jpeg", alt: "Centre for Innovation, IIT Madras" },
+  { src: "/sarvam-ai-logo.png", alt: "Sarvam AI" },
+]
+
+/** A gallery frame: white mat, hairline edge, orange corner ticks and a numbered caption. */
+function Frame({ children, caption, n, className = "", dark = false }: { children: ReactNode; caption?: string; n?: string; className?: string; dark?: boolean }) {
+  return (
+    <figure className={`group relative ${className}`}>
+      <div className={`relative p-2.5 md:p-3.5 ${dark ? "bg-white/[0.04] ring-1 ring-white/15" : "bg-white ring-1 ring-hairline shadow-[0_30px_60px_-35px_rgba(11,11,11,0.35)]"}`}>
+        <span aria-hidden="true" className="absolute -left-1.5 -top-1.5 h-5 w-5 border-l-2 border-t-2 border-flame" />
+        <span aria-hidden="true" className="absolute -bottom-1.5 -right-1.5 h-5 w-5 border-b-2 border-r-2 border-flame" />
+        <div className="relative overflow-hidden">{children}</div>
+      </div>
+      {caption && (
+        <figcaption className={`mt-3 flex items-center gap-3 text-xs font-medium tracking-[0.16em] ${dark ? "text-white/55" : "text-mute"}`}>
+          {n && <span className="text-ember">{n}</span>}
+          <span className="grad-rule h-[2px] w-6 rounded-full" aria-hidden="true" />
+          <span className="uppercase">{caption}</span>
+        </figcaption>
+      )}
+    </figure>
+  )
+}
+
+function Person({ p, size = "lg" }: { p: (typeof team)[number]; size?: "lg" | "sm" }) {
+  return (
+    <div>
+      <Frame>
+        <div className={`relative ${size === "lg" ? "aspect-[4/5]" : "aspect-square"}`}>
+          <Image
+            src={p.image}
+            alt={p.name}
+            fill
+            sizes={size === "lg" ? "(min-width: 1024px) 360px, 90vw" : "(min-width: 1024px) 280px, 45vw"}
+            className="object-cover object-top grayscale transition duration-700 group-hover:scale-[1.03] group-hover:grayscale-0"
+          />
+        </div>
+      </Frame>
+      <h3 className="mt-5 text-xl font-semibold">{p.name}</h3>
+      <p className="text-sm font-semibold text-ember">{p.role}</p>
+      <p className="mt-2 text-sm leading-relaxed text-mute">{p.bio}</p>
+    </div>
+  )
+}
 
 export default function AboutContent() {
-  const team = [
-    {
-      name: "Ayush Ranjan",
-      role: "Founder & CEO",
-      bio: "Entrepreneur and IIT Madras (Nirmaan) fellow focusing on child digital wellbeing and AI safety. Contributing toward the vision of Viksit Bharat 2047.",
-      image: "/ayush.jpg",
-    },
-    {
-      name: "Prabhat Ranjan",
-      role: "CTO",
-      bio: "Founding Engineer at WiserStack & former developer at Dobby Ads. Focused on building scalable, secure technology infrastructure and ethical AI systems.",
-      image: "/prabhat.jpg",
-    },
-    {
-      name: "Drushti Surkar",
-      role: "CPO",
-      bio: "Growth Marketer building AI workflows, automation systems, and applied ML models. Expert in product positioning and driving real-world user adoption.",
-      image: "/Drushti.jpg",
-    },
-  ]
-
-  const advisors = [
-    {
-      name: "Jeyappria Dhevi",
-      role: "Mentor",
-      bio: "CEO of Kodate Services and Principal at Kriyative International School. Top 100 Women Transforming India (2019) and IIT Madras MBA Alumnus.",
-      image: "/Jayapriya.jpg",
-    },
-    {
-      name: "Pranali Joshi",
-      role: "Advisor",
-      bio: "Founder of Prakriya by Pranali with over 8 years of experience in Child Counseling. Has provided 5,000+ sessions focused on women and child well-being.",
-      image: "/Pranalyi.jpg",
-    },
-  ]
-
   return (
-    <div className="pt-16">
+    <div>
+      {/* Hero */}
+      <section className="relative overflow-hidden bg-white pt-36 pb-20 md:pt-44 md:pb-28">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(40%_55%_at_78%_45%,rgba(255,217,138,0.35),transparent_70%)]" />
+        <div className="container relative mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-[1.15fr_1fr]">
+          <div>
+            <p className="text-xs font-medium tracking-[0.2em] text-mute">ABOUT SLATEMATE</p>
+            <h1 className="hero-swap mt-5 text-4xl font-semibold leading-[1.06] tracking-tight md:text-6xl">
+              Building a safer internet for <span className="grad-text">India&apos;s children.</span>
+            </h1>
+            <p className="hero-swap mt-6 max-w-xl text-lg leading-relaxed text-mute" style={{ animationDelay: "120ms" }}>
+              SlateMate Private Limited is headquartered at the IIT Madras Research Park in Chennai and incubated at the IIT Madras Incubation Cell. We
+              make eRaksha, so families and schools can keep children safe online without spying on them.
+            </p>
+            <ul className="hero-swap mt-8 flex flex-wrap gap-2" style={{ animationDelay: "220ms" }}>
+              {["IIT Madras Research Park", "IITMIC incubated", "DPIIT recognised", "Made in India"].map((t) => (
+                <li key={t} className="rounded-full border border-hairline bg-white px-3.5 py-1.5 text-xs font-medium text-ink/80">
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <ParticleMorph
+            scenes={[{ shape: "slatemate" }, { shape: "family" }, { shape: "school" }]}
+            tone={1}
+            density={4.5}
+            className="h-[280px] w-full md:h-[400px]"
+            label="Dots drawing the SlateMate mark, a parent and child, and a school"
+          />
+        </div>
+      </section>
 
-      {/* Company Overview */}
-      <section className="py-20 md:py-28 bg-gradient-to-br from-blueLight/15 via-background to-orangeLight/10 overflow-hidden">
-        <div className="container mx-auto px-4">
-          <div className="flex flex-col gap-24 lg:gap-32 max-w-7xl mx-auto">
-
-            {/* Overview Section */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-              {/* Left Image */}
-              <div className="order-2 lg:order-1 flex items-center justify-center">
-                <ScrollReveal delay={0.2} className="w-full max-w-lg lg:max-w-none mx-auto">
-                  <div className="relative rounded-2xl overflow-hidden shadow-xl border border-border/50 group w-full bg-black/5">
-                    <Image
-                      src="/IIT.jpg"
-                      alt="SlateMate at IIT Madras Research Park"
-                      width={600}
-                      height={800}
-                      className="w-full h-auto object-contain transition-transform duration-700 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/0 to-transparent opacity-80" />
-                    <div className="absolute bottom-0 left-0 right-0 p-5 text-white">
-                      <p className="font-bold text-lg mb-1 leading-tight">Innovation Hub</p>
-                      <p className="text-xs opacity-90 font-medium">IIT Madras Research Park</p>
-                    </div>
-                  </div>
-                </ScrollReveal>
+      {/* Where we build */}
+      <section className="border-t border-hairline bg-page py-24 md:py-32">
+        <div className="container mx-auto max-w-6xl px-6">
+          <ChapterMark label="Where we build" />
+          <div className="mt-12 grid gap-10 md:grid-cols-2 md:gap-14">
+            <Frame n="01" caption="IIT Madras Research Park, Chennai">
+              <div className="relative aspect-[16/10]">
+                <Image src="/IIT.jpg" alt="The campus of IIT Madras Research Park" fill sizes="(min-width: 768px) 540px, 90vw" className="object-cover transition duration-700 group-hover:scale-[1.03]" />
               </div>
-
-              {/* Right Text */}
-              <div className="order-1 lg:order-2 text-center lg:text-left">
-                <ScrollReveal>
-                  <h1 className="text-4xl lg:text-5xl font-extrabold mb-8 tracking-tight">
-                    Company Overview
-                  </h1>
-                  <p className="text-lg mb-6 text-foreground/80 leading-relaxed">
-                    <span className="font-semibold text-foreground">SlateMate Private Limited</span> is headquartered at the prestigious IIT Madras Research Park in Chennai—one of India's premier hubs for technology and entrepreneurship. Rooted in this esteemed academic environment, our company continues to thrive through world-class mentorship and a culture of forward-thinking excellence.
-                  </p>
-                  <p className="text-lg text-foreground/80 leading-relaxed">
-                    Proudly incubated at the IIT Madras Incubation Cell, a leading deep-tech accelerator, we are uniquely positioned to transform groundbreaking research into high-impact, real-world solutions.
-                  </p>
-                </ScrollReveal>
+            </Frame>
+            <Frame n="02" caption="Presenting SlateMate" className="md:mt-16">
+              <div className="relative aspect-[16/10]">
+                <Image src="/mission.jpeg" alt="Ayush Ranjan presenting SlateMate" fill sizes="(min-width: 768px) 540px, 90vw" className="object-cover object-right transition duration-700 group-hover:scale-[1.03]" />
               </div>
+            </Frame>
+          </div>
+          <div className="mt-16 grid gap-12 md:grid-cols-2 md:gap-14">
+            <div>
+              <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">Company overview</h2>
+              <p className="mt-4 leading-relaxed text-ink/75">
+                SlateMate Private Limited is headquartered at the IIT Madras Research Park in Chennai, one of India&apos;s premier hubs for technology and
+                entrepreneurship. Proudly incubated at the IIT Madras Incubation Cell, a leading deep-tech incubator, we turn research into real-world
+                tools for families and schools.
+              </p>
             </div>
-
-            {/* Vision Section */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-              {/* Left Text */}
-              <div className="order-1 text-center lg:text-left">
-                <ScrollReveal>
-                  <h2 className="text-3xl lg:text-4xl font-extrabold mb-8 tracking-tight">
-                    Our Vision
-                  </h2>
-                  <p className="text-lg text-foreground/80 leading-relaxed">
-                    Our vision is resolute: to safeguard the digital lives of children and cultivate a healthier online landscape. By harmonizing Artificial Intelligence, pedagogical expertise, and human-centered design, we build intelligent tools that unite schools, parents, counsellors, and students in creating a secure, empowering digital future.
-                  </p>
-                </ScrollReveal>
-              </div>
-
-              {/* Right Image */}
-              <div className="order-2 flex items-center justify-center">
-                <ScrollReveal delay={0.2} className="w-full max-w-lg lg:max-w-none mx-auto">
-                  <div className="relative rounded-2xl overflow-hidden shadow-xl border border-border/50 group w-full bg-black/5">
-                    <Image
-                      src="/mission.jpeg"
-                      alt="SlateMate Mission – Building safer digital experiences for children"
-                      width={600}
-                      height={800}
-                      className="w-full h-auto object-contain transition-transform duration-700 group-hover:scale-105"
-                    />
-                  </div>
-                </ScrollReveal>
-              </div>
+            <div>
+              <h2 className="text-2xl font-semibold tracking-tight md:text-3xl">Our vision</h2>
+              <p className="mt-4 leading-relaxed text-ink/75">
+                To safeguard the digital lives of children and cultivate a healthier online landscape. By bringing together AI, pedagogical expertise and
+                human-centred design, we build tools that unite schools, parents, counsellors and students around a secure, empowering digital future.
+              </p>
             </div>
-
           </div>
         </div>
       </section>
 
-      {/* Founder's Message */}
-      <section className="py-20 bg-muted/20 border-y border-border/30">
-        <div className="container mx-auto px-4">
-          <ScrollReveal>
-            <div className="max-w-4xl mx-auto">
-              <div className="bg-gradient-to-r from-blueLight/5 to-electric/5 rounded-3xl p-10 md:p-14 border border-electric/10 shadow-lg relative">
-                <div className="absolute top-6 left-8 text-electric/20">
-                  <svg width="60" height="60" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" /></svg>
-                </div>
-                <div className="relative z-10">
-                  <h2 className="text-3xl font-bold mb-8 text-center text-foreground">Founder's Message</h2>
-                  <p className="text-xl md:text-2xl font-serif text-foreground/90 italic leading-relaxed text-center mb-6">
-                    "The future of education extends beyond academics—it requires a secure, supportive, and resilient ecosystem where every student can thrive. At SlateMate, we are committed to bridging technology and human guidance to create meaningful impact at scale.
-                  </p>
-                  <p className="text-xl md:text-2xl font-serif text-foreground/90 italic leading-relaxed text-center mb-6">
-                    Our journey is driven by a singular purpose: empowering the next generation with the safety, confidence, and support they need to realize their full potential.
-                  </p>
-                  <p className="text-xl md:text-2xl font-serif text-electric italic leading-relaxed text-center font-semibold mb-10">
-                    The impact we create today will shape the leaders of tomorrow."
-                  </p>
-                  <div className="flex items-center justify-center gap-4">
-                    <div className="w-16 h-16 rounded-full overflow-hidden relative shadow-md">
-                      <Image src="/ayush.jpg" alt="Ayush Ranjan" fill className="object-cover" />
-                    </div>
-                    <div className="text-left">
-                      <p className="font-bold text-xl">Ayush Ranjan</p>
-                      <p className="text-electric font-medium">Founder & CEO, SlateMate</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
+      {/* Founder's message */}
+      <section className="relative overflow-hidden bg-ink py-24 text-white md:py-32">
+        <LogoWaves tone="white" className="absolute inset-x-0 bottom-0 h-40 opacity-30" />
+        <div className="container relative mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+          <Frame dark caption="Ayush Ranjan, Founder & CEO" className="mx-auto w-full max-w-sm">
+            <div className="relative aspect-[4/5] bg-ink">
+              <ParticlePortrait src="/ayush.jpg" label="Portrait of Ayush Ranjan drawn in small dots" className="absolute inset-0 h-full w-full" />
             </div>
-          </ScrollReveal>
+          </Frame>
+          <div>
+            <ChapterMark label="Founder's message" tone="white" align="start" />
+            <blockquote className="mt-8">
+              <span aria-hidden="true" className="grad-text block text-7xl font-semibold leading-none">&ldquo;</span>
+              <p className="mt-2 text-2xl font-medium leading-snug md:text-3xl">
+                The future of education extends beyond academics. It requires a secure, supportive and resilient ecosystem where every student can thrive.
+              </p>
+              <p className="mt-6 text-lg leading-relaxed text-white/70">
+                At SlateMate, we are committed to bridging technology and human guidance to create meaningful impact at scale. Our journey is driven by a
+                singular purpose: empowering the next generation with the safety, confidence and support they need to realise their full potential.
+              </p>
+              <p className="mt-6 text-lg font-semibold text-sun">The impact we create today will shape the leaders of tomorrow.</p>
+            </blockquote>
+          </div>
         </div>
       </section>
 
-      {/* From India to the World */}
-      <section className="py-24 bg-gradient-to-b from-background to-muted/20">
-        <div className="container mx-auto px-4">
-          <ScrollReveal>
-            <div className="max-w-5xl mx-auto rounded-3xl bg-gradient-to-r from-blueLight/20 via-background to-orangeLight/25 p-10 md:p-14 shadow-lg border border-border/30 text-center">
-              <h2 className="text-3xl md:text-4xl font-bold mb-4 bg-gradient-to-r from-bluePrimary to-emerald bg-clip-text text-transparent">
-                From India to the World
-              </h2>
-              <div className="mx-auto mb-8 h-1 w-16 rounded-full bg-gradient-to-r from-bluePrimary to-emerald" />
-              <p className="text-base md:text-lg text-foreground/75 leading-relaxed max-w-3xl mx-auto mb-10">
-                In the spirit of India&apos;s Swadeshi movement, we are proud to contribute to the global child safety revolution from Indian soil.
-              </p>
-              <div className="inline-flex items-center gap-2 text-foreground/60">
-                <span className="text-lg" role="img" aria-label="Indian Flag">
-                  🇮🇳
+      {/* Recognition */}
+      <section className="bg-white py-24 md:py-32">
+        <div className="container mx-auto max-w-6xl px-6">
+          <ChapterMark label="Recognition" />
+          <h2 className="mt-5 text-center text-3xl font-semibold tracking-tight md:text-5xl">Backed by IIT Madras.</h2>
+          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <Reveal>
+              <div className="flex h-full flex-col rounded-2xl border border-hairline p-6">
+                <Image src="/iitm.png" alt="" width={40} height={40} className="h-10 w-10 object-contain" />
+                <h3 className="mt-5 font-semibold">IITM Startup Shatham</h3>
+                <p className="mt-2 text-sm text-mute">One of the 112 startups incubated at the IIT Madras Incubation Cell in FY 2025-26.</p>
+              </div>
+            </Reveal>
+            <Reveal delay={0.08}>
+              <div className="flex h-full flex-col rounded-2xl border border-hairline p-6">
+                <Image src="/nirmaan.png" alt="" width={40} height={40} className="h-10 w-10 object-contain" />
+                <h3 className="mt-5 font-semibold">Nirmaan, IIT Madras</h3>
+                <p className="mt-2 text-sm text-mute">Founder is a fellow of Nirmaan, the IIT Madras pre-incubator.</p>
+              </div>
+            </Reveal>
+            <Reveal delay={0.16}>
+              <div className="flex h-full flex-col rounded-2xl border border-hairline p-6">
+                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-ink text-xs font-bold text-white">IN</span>
+                <h3 className="mt-5 font-semibold">DPIIT Recognised</h3>
+                <p className="mt-2 text-sm text-mute">Recognised as a startup by the Department for Promotion of Industry and Internal Trade.</p>
+              </div>
+            </Reveal>
+            <Reveal delay={0.24}>
+              <Link
+                href="https://www.thehindubusinessline.com/news/education/iit-madras-hosts-delta-expo-to-showcase-student-innovations-and-startups/article70743268.ece"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex h-full flex-col rounded-2xl bg-ink p-6 text-white transition-transform hover:-translate-y-1"
+              >
+                <span className="font-serif text-2xl font-bold">businessline.</span>
+                <h3 className="mt-5 font-semibold">IIT Madras Delta Expo</h3>
+                <p className="mt-2 text-sm text-white/65">Featured at the IIT Madras showcase of student innovations and startups.</p>
+                <span className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-semibold text-sun">
+                  Read the article <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </span>
-                <span className="text-sm md:text-base font-medium">Made in India</span>
-              </div>
-            </div>
-          </ScrollReveal>
-        </div>
-      </section>
-
-      {/* Partnerships – with IITMIC added */}
-      <section className="py-20 bg-muted/30">
-        <div className="container mx-auto px-4">
-          <ScrollReveal>
-            <div className="max-w-3xl mx-auto text-center mb-16">
-              <h2 className="text-3xl font-bold mb-6">Our Partners</h2>
-              <p className="text-lg text-foreground/80">
-                SlateMate is built on strong academic and industry partnerships.
-              </p>
-            </div>
-          </ScrollReveal>
-
-          <ScrollReveal>
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 items-center max-w-7xl mx-auto">
-              {/* IITMIC – prominently placed first */}
-              <div className="group bg-card p-6 rounded-xl shadow-sm border flex items-center justify-center h-32 hover:shadow-xl hover:scale-105 transition-all duration-300 cursor-pointer">
-                <Image
-                  src="/iitmic_logo.jpg"
-                  alt="IIT Madras Incubation Cell Logo"
-                  width={160}
-                  height={80}
-                  className="max-h-16 w-auto object-contain grayscale group-hover:grayscale-0 transition-all duration-300"
-                />
-              </div>
-              <div className="group bg-card p-6 rounded-xl shadow-sm border flex items-center justify-center h-32 hover:shadow-xl hover:scale-105 transition-all duration-300 cursor-pointer">
-                <Image
-                  src="/IITMRP_logo.jpeg"
-                  alt="IIT Madras Research Park Logo"
-                  width={160}
-                  height={80}
-                  className="max-h-16 w-auto object-contain grayscale group-hover:grayscale-0 transition-all duration-300"
-                />
-              </div>
-              <div className="group bg-card p-6 rounded-xl shadow-sm border flex items-center justify-center h-32 hover:shadow-xl hover:scale-105 transition-all duration-300 cursor-pointer">
-                <Image
-                  src="/nirmaan.png"
-                  alt="Nirmaan Pre-Incubator Logo"
-                  width={160}
-                  height={80}
-                  className="max-h-16 w-auto object-contain grayscale group-hover:grayscale-0 transition-all duration-300"
-                />
-              </div>
-              <div className="group bg-card p-6 rounded-xl shadow-sm border flex items-center justify-center h-32 hover:shadow-xl hover:scale-105 transition-all duration-300 cursor-pointer">
-                <Image
-                  src="/Amazon-Web-Services-AWS-Logo.png"
-                  alt="AWS EdTech Startup Program"
-                  width={160}
-                  height={80}
-                  className="max-h-16 w-auto object-contain grayscale group-hover:grayscale-0 transition-all duration-300"
-                />
-              </div>
-              <div className="group bg-card p-6 rounded-xl shadow-sm border flex items-center justify-center h-32 hover:shadow-xl hover:scale-105 transition-all duration-300 cursor-pointer">
-                <Image
-                  src="/cfi.jpeg"
-                  alt="Center for Innovation Logo"
-                  width={160}
-                  height={80}
-                  className="max-h-16 w-auto object-contain grayscale group-hover:grayscale-0 transition-all duration-300"
-                />
-              </div>
-              <div className="group bg-card p-6 rounded-xl shadow-sm border flex items-center justify-center h-32 hover:shadow-xl hover:scale-105 transition-all duration-300 cursor-pointer">
-                <Image
-                  src="/sarvam-ai-logo.png"
-                  alt="Sarvam AI Logo"
-                  width={160}
-                  height={80}
-                  className="max-h-16 w-auto object-contain grayscale group-hover:grayscale-0 transition-all duration-300"
-                />
-              </div>
-            </div>
-          </ScrollReveal>
-        </div>
-      </section>
-
-      {/* Press & Recognition Section */}
-      <section className="py-20">
-        <div className="container mx-auto px-4">
-          <ScrollReveal>
-            <div className="max-w-3xl mx-auto text-center mb-16">
-              <h2 className="text-3xl font-bold mb-6">Press & Recognition</h2>
-              <p className="text-lg text-foreground/80">
-                Our mission to protect children online has been featured and recognized nationally.
-              </p>
-            </div>
-          </ScrollReveal>
-
-          <ScrollReveal>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-              <Link href="https://www.thehindubusinessline.com/news/education/iit-madras-hosts-delta-expo-to-showcase-student-innovations-and-startups/article70743268.ece" target="_blank" rel="noopener noreferrer" className="bg-card p-8 rounded-xl border border-border/30 hover:shadow-lg hover:border-electric/30 transition-all duration-300 group flex flex-col items-center justify-center text-center h-full hover:scale-105">
-                <h3 className="text-2xl font-bold font-serif mb-2 group-hover:text-electric transition-colors">businessline.</h3>
-                <p className="text-sm text-foreground/70 mb-6">IIT Madras Delta Expo Showcase</p>
-                <span className="text-electric font-medium text-sm flex items-center mt-auto">Read Article <ArrowRight className="ml-1 w-4 h-4 transition-transform group-hover:translate-x-1" /></span>
               </Link>
-
-              <div className="bg-gradient-to-br from-electric/5 to-emerald/5 p-8 rounded-xl border border-electric/20 hover:shadow-lg transition-all duration-300 group flex flex-col items-center justify-center text-center h-full hover:scale-105">
-                <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center mb-4 shadow-sm border border-border/50">
-                  <Image src="/iitm.png" alt="IIT Madras" width={32} height={32} className="object-contain" />
-                </div>
-                <h3 className="text-lg font-bold mb-2 group-hover:text-electric transition-colors">IITM Startup Shatham</h3>
-                <p className="text-sm text-foreground/70">Selected as one of the 112 Startups Incubated at IITM Incubation Cell in FY 2025-26</p>
-              </div>
-            </div>
-          </ScrollReveal>
-        </div>
-      </section>
-
-      {/* Team Section */}
-      <section className="py-20">
-        <div className="container mx-auto px-4">
-          <ScrollReveal>
-            <div className="max-w-4xl mx-auto text-center mb-16">
-              <h2 className="text-3xl font-bold mb-6">Meet Our Team</h2>
-              <p className="text-lg text-foreground/80">
-                Passionate technologists, designers, and safety experts working together to create safer digital experiences for children and families worldwide.
-              </p>
-            </div>
-          </ScrollReveal>
-
-          {/* Team Members */}
-          <div className="mb-16">
-            <h3 className="text-2xl font-bold text-center mb-12">Our Team</h3>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
-              {team.map((member, index) => (
-                <ScrollReveal key={index} delay={index * 0.1}>
-                  <div className="relative group overflow-hidden rounded-2xl shadow-md border border-border/30 aspect-[3/4]">
-                    <Image
-                      src={member.image || "/placeholder.svg"}
-                      alt={member.name}
-                      fill
-                      className="object-cover object-center grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
-                    />
-                    {/* Gradient Overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent transition-opacity duration-300" />
-
-                    {/* Name & Role (Bottom Position) */}
-                    <div className="absolute bottom-0 left-0 right-0 p-5 transform transition-transform duration-300">
-                      <h4 className="text-white text-xl font-bold">{member.name}</h4>
-                      <p className="text-electric font-medium text-sm">{member.role}</p>
-                    </div>
-                  </div>
-                </ScrollReveal>
-              ))}
-            </div>
-          </div>
-
-          {/* Advisors & Mentors */}
-          <div className="mb-16">
-            <h3 className="text-2xl font-bold text-center mb-12">Advisors & Mentors</h3>
-            <div className="grid grid-cols-2 gap-6 max-w-2xl mx-auto">
-              {advisors.map((adv, idx) => (
-                <ScrollReveal key={idx} delay={idx * 0.1}>
-                  <div className="relative group overflow-hidden rounded-2xl shadow-md border border-border/30 aspect-[3/4]">
-                    <Image
-                      src={adv.image || "/placeholder.svg"}
-                      alt={adv.name}
-                      fill
-                      className="object-cover object-center grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105"
-                    />
-                    {/* Gradient Overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent transition-opacity duration-300" />
-
-                    {/* Name & Role (Bottom Position) */}
-                    <div className="absolute bottom-0 left-0 right-0 p-5 transform transition-transform duration-300">
-                      <h4 className="text-white text-xl font-bold">{adv.name}</h4>
-                      <p className="text-electric font-medium text-sm">{adv.role}</p>
-                    </div>
-                  </div>
-                </ScrollReveal>
-              ))}
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      {/* Values Section */}
-      <section className="py-20 bg-muted/30">
-        <div className="container mx-auto px-4">
-          <ScrollReveal>
-            <div className="max-w-3xl mx-auto text-center mb-16">
-              <h2 className="text-3xl font-bold mb-6">Our Values</h2>
-              <p className="text-lg text-foreground/80">
-                The principles that guide everything we do at SlateMate.
-              </p>
-            </div>
-          </ScrollReveal>
-
-          <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-            {[
-              {
-                title: "Innovation",
-                description: "We continuously push the boundaries of what's possible in educational technology.",
-              },
-              {
-                title: "Safety",
-                description: "We prioritize student safety and data privacy in every decision we make.",
-              },
-              {
-                title: "Accessibility",
-                description: "We believe quality education should be accessible to students of all backgrounds.",
-              },
-              {
-                title: "Personalization",
-                description: "We recognize that every student learns differently and tailor our approach accordingly.",
-              },
-              {
-                title: "Collaboration",
-                description: "We work closely with educators, parents, and students to create the best possible tools.",
-              },
-              {
-                title: "Impact",
-                description:
-                  "We measure our success by the positive difference we make in students' educational outcomes.",
-              },
-            ].map((value, index) => (
-              <ScrollReveal key={index} delay={index * 0.1}>
-                <div className="bg-card p-6 rounded-xl border shadow-sm h-full">
-                  <h3 className="text-xl font-bold mb-3">{value.title}</h3>
-                  <p className="text-foreground/80">{value.description}</p>
-                </div>
-              </ScrollReveal>
+      {/* Team */}
+      <section className="border-t border-hairline bg-page py-24 md:py-32">
+        <div className="container mx-auto max-w-6xl px-6">
+          <ChapterMark label="The team" />
+          <h2 className="mt-5 text-center text-3xl font-semibold tracking-tight md:text-5xl">
+            The people behind <span className="grad-text">eRaksha.</span>
+          </h2>
+          <div className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+            {team.map((p, i) => (
+              <Reveal key={p.name} delay={i * 0.1}>
+                <Person p={p} />
+              </Reveal>
+            ))}
+          </div>
+          <h3 className="mt-24 text-center text-xs font-medium tracking-[0.2em] text-mute">ADVISORS &amp; MENTORS</h3>
+          <div className="mx-auto mt-10 grid max-w-3xl gap-10 sm:grid-cols-2">
+            {advisors.map((p, i) => (
+              <Reveal key={p.name} delay={i * 0.1}>
+                <Person p={p} size="sm" />
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Join Our Resolution CTA */}
-      <section className="py-24 bg-gradient-to-br from-electric to-emerald text-white relative overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <div className="absolute top-0 right-0 w-96 h-96 bg-white/10 blur-3xl rounded-full" />
-          <div className="absolute bottom-0 left-0 w-96 h-96 bg-black/10 blur-3xl rounded-full" />
-        </div>
-        <div className="container mx-auto px-4 relative z-10">
-          <ScrollReveal>
-            <div className="max-w-4xl mx-auto text-center">
-              <h2 className="text-4xl md:text-5xl font-extrabold mb-8 tracking-tight">
-                Join Our Resolution to Make an Impact
-              </h2>
-              <p className="text-xl md:text-2xl mb-12 text-white/90 leading-relaxed font-medium">
-                Are you a <span className="font-bold underline decoration-white/50 underline-offset-4">School</span> ready to strengthen child wellbeing, or a <span className="font-bold underline decoration-white/50 underline-offset-4">Counsellor</span> looking to become the "Human Guardrails" of our ecosystem?
-              </p>
-
-              <div className="bg-white/10 backdrop-blur-md border border-white/20 p-8 md:p-12 rounded-3xl max-w-3xl mx-auto mb-10 shadow-2xl">
-                <p className="text-lg md:text-xl text-white/90 mb-8 font-serif italic">
-                  "Protecting children requires more than technology—it requires humanity."
-                </p>
-                <div className="flex flex-col sm:flex-row gap-6 justify-center">
-                  <Button variant="outline" size="lg" className="bg-white text-electric hover:bg-gray-100 hover:text-electric border-0 rounded-full h-14 px-8 text-lg font-bold shadow-lg w-full sm:w-auto" asChild>
-                    <Link href="mailto:ayush@slatemate.in">
-                      Email Us
-                    </Link>
-                  </Button>
-                  <Button variant="outline" size="lg" className="bg-transparent text-white border-2 border-white/30 hover:bg-white/10 hover:border-white hover:text-white rounded-full h-14 px-8 text-lg font-bold w-full sm:w-auto" asChild>
-                    <Link href="tel:+919025867204">
-                      Call Us
-                    </Link>
-                  </Button>
+      {/* Values */}
+      <section className="bg-white py-24 md:py-32">
+        <div className="container mx-auto max-w-5xl px-6">
+          <ChapterMark label="What we value" />
+          <ol className="mt-12 grid gap-x-14 md:grid-cols-2">
+            {values.map((v, i) => (
+              <li key={v.title} className="flex gap-6 border-b border-hairline py-7">
+                <span className="grad-text text-3xl font-semibold leading-none">{String(i + 1).padStart(2, "0")}</span>
+                <div>
+                  <h3 className="text-lg font-semibold">{v.title}</h3>
+                  <p className="mt-1.5 text-mute">{v.description}</p>
                 </div>
-              </div>
-
-            </div>
-          </ScrollReveal>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
+      {/* Partners */}
+      <section className="border-y border-hairline bg-page py-20">
+        <div className="container mx-auto max-w-6xl px-6">
+          <ChapterMark label="Partners" />
+          <ul className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+            {partners.map((p) => (
+              <li key={p.alt} className="group flex h-28 items-center justify-center rounded-2xl border border-hairline bg-white p-5">
+                <Image src={p.src} alt={p.alt} width={160} height={80} className="max-h-14 w-auto object-contain opacity-70 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0" />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
-
+      {/* Join */}
+      <section className="relative overflow-hidden bg-ink py-24 text-white md:py-32">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(45%_60%_at_50%_100%,rgba(249,189,96,0.22),transparent_70%)]" />
+        <div className="container relative mx-auto max-w-3xl px-6 text-center">
+          <ChapterMark label="From India to the world" tone="white" />
+          <h2 className="mt-6 text-4xl font-semibold leading-tight tracking-tight md:text-5xl">
+            Join our resolution to <span className="grad-text">make an impact.</span>
+          </h2>
+          <p className="mx-auto mt-6 max-w-2xl text-lg text-white/70">
+            Are you a school ready to strengthen child wellbeing, or a counsellor who wants to be the human guardrail in our ecosystem? In the spirit of
+            Swadeshi, we&apos;re building for the world from Indian soil.
+          </p>
+          <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <Button asChild size="lg" className="h-12 bg-white px-7 text-ink hover:bg-sun">
+              <a href="mailto:ayush@slatemate.in">
+                <Mail className="mr-2 h-4 w-4" /> Email us
+              </a>
+            </Button>
+            <Button asChild variant="outline" size="lg" className="h-12 border-white/30 bg-transparent px-7 text-white hover:border-white hover:text-white">
+              <a href="tel:+919025867204">
+                <Phone className="mr-2 h-4 w-4" /> Call us
+              </a>
+            </Button>
+            <Button asChild variant="ghost" size="lg" className="h-12 px-5 text-white hover:bg-white/10 hover:text-white">
+              <Link href="/schools">
+                For schools <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </section>
     </div>
   )
 }

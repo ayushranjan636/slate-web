@@ -1,209 +1,193 @@
 "use client"
 
-import Link from "next/link"
-import { Check } from "lucide-react"
+import { ArrowRight, Check, School } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { ScrollReveal } from "@/components/animations/scroll-reveal"
+import { WaitlistModal } from "@/components/modals/waitlist-modal"
+import { PRICING, SCHOOLS_WHATSAPP } from "@/lib/site-config"
+import { ParticleMorph } from "@/components/motion/particle-morph"
+
+type Plan = {
+  id: string
+  name: string
+  price: string
+  period: string
+  description: string
+  features: string[]
+  tone: "plain" | "featured" | "school"
+}
+
+const plans: Plan[] = [
+  {
+    id: "free",
+    name: "Free",
+    price: "₹0",
+    period: "forever",
+    description: "The essentials, for one child.",
+    features: [
+      "Web filter for adult and harmful sites",
+      "Protection status and uninstall lock",
+      "Kind block screens that explain why",
+      "Weekly safety report",
+      "1 child",
+    ],
+    tone: "plain",
+  },
+  {
+    id: "premium",
+    name: "Premium",
+    price: `₹${PRICING.premiumMonthly}`,
+    period: "per month, per child",
+    description: "Everything eRaksha does, for one child.",
+    features: [
+      "Everything in Free",
+      "Allow, limit or block any app",
+      "Shorts and Reels blocking",
+      "Location, SOS and place alerts",
+      "Quests, breather and earn-your-time",
+      "Ted, a chat buddy whose chats stay private",
+      "Weekly patterns and the parent assistant",
+      "Priority WhatsApp support",
+    ],
+    tone: "featured",
+  },
+  {
+    id: "schools",
+    name: "Schools",
+    price: `₹${PRICING.schoolPerChildYear.toLocaleString("en-IN")}`,
+    period: "per child, per year",
+    description: "Premium for every enrolled child. About ₹4 a day.",
+    features: [
+      "eRaksha Premium for every enrolled child",
+      "Parent onboarding sessions, run with the school",
+      "Cyber Club kit for teachers",
+      "School-level reports, never children's chats",
+      "A 500-child school is ₹7.5 lakh a year",
+    ],
+    tone: "school",
+  },
+]
+
+const faqs = [
+  {
+    question: "How much does eRaksha cost?",
+    answer: `Free forever for the essentials. Premium is ₹${PRICING.premiumMonthly} per month per child. Schools pay ₹${PRICING.schoolPerChildYear.toLocaleString("en-IN")} per enrolled child per year, and every family in the school gets Premium.`,
+  },
+  {
+    question: "When can I start?",
+    answer:
+      "eRaksha is coming to Google Play very soon. We planned 14 November 2026 and are taking a few extra days for Google Play review and final testing. Waitlist families get it first.",
+  },
+  {
+    question: "How does per-child pricing work?",
+    answer: `Each plan covers one child. For two children on Premium, it's ₹${PRICING.premiumMonthly * 2} a month. If your child's school uses eRaksha, you don't pay at all.`,
+  },
+  {
+    question: "How do schools sign up?",
+    answer:
+      "Message us on WhatsApp. We start with a pilot in a few classes, run a parent session with the school, then roll out to every enrolled child. We're signing pilot schools for 2026-27.",
+  },
+  {
+    question: "Can I switch plans?",
+    answer: "Yes. Move between Free and Premium at any time; changes apply from your next billing cycle.",
+  },
+]
 
 export function PricingPageContent() {
-  const plans = [
-    {
-      name: "Free",
-      price: "₹0",
-      period: "/forever",
-      description: "Essential digital safety for 1 child — free forever",
-      features: [
-        "DNS protection against harmful sites",
-        "Simple content filtering",
-        "Weekly safety reports",
-        "Basic AI companion",
-        "Email support",
-        "1 child profile",
-      ],
-      cta: "Join Community",
-      ctaLink: "https://chat.whatsapp.com/GPwdAcFrLhzFN69qIvPgV0?mode=wwt",
-      popular: false,
-    },
-    {
-      name: "Premium",
-      price: "₹349",
-      period: "/month per child",
-      description: "Complete protection, AI companion & parent insights for 1 child",
-      features: [
-        "Everything in Free",
-        "Advanced DNS protection",
-        "Real-time AI companion & mentoring",
-        "Parent dashboard with insights",
-        "Safety Score, Focus Score & Emotional Balance Index",
-        "Emotion-based alerts & weekly reports",
-        "Habit building tools",
-        "Custom content filters",
-        "Priority email & chat support",
-        "1 child profile",
-      ],
-      cta: "Join Community",
-      ctaLink: "https://chat.whatsapp.com/GPwdAcFrLhzFN69qIvPgV0?mode=wwt",
-      popular: true,
-    },
-  ]
-
-  const faqs = [
-    {
-      question: "How much does eRaksha cost?",
-      answer:
-        "eRaksha has two plans. The Free plan is free forever. The Premium plan costs ₹349 per month per child.",
-    },
-    {
-      question: "Can I switch plans at any time?",
-      answer:
-        "Yes, you can upgrade from Free to Premium or downgrade at any time. Changes apply at the start of your next billing cycle.",
-    },
-    {
-      question: "How does per-child pricing work?",
-      answer:
-        "Each plan covers one child. For families with multiple children, add a separate Premium subscription (₹349/month) for each child who needs full protection.",
-    },
-    {
-      question: "When does eRaksha launch?",
-      answer: "eRaksha officially launches on 14th November 2026. Join the waitlist to get early access.",
-    },
-  ]
-
   return (
     <div>
       {/* Header */}
-      <section className="pt-32 pb-16 md:pt-40 md:pb-24 bg-gradient-to-br from-blueLight/15 via-background to-orangeLight/10">
-        <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto text-center">
-            <h1 className="text-4xl font-bold mb-6">
-              <span className="bg-gradient-to-r from-electric to-emerald bg-clip-text text-transparent">eRaksha</span> Pricing Plans
-            </h1>
-            <p className="text-xl mb-6 text-foreground/80">
-              Protect your child's digital journey with transparent, family-friendly pricing.
-            </p>
-            <p className="text-sm text-foreground/60 mb-8">Simple pricing: Free forever, or Premium at ₹349/month per child</p>
-          </div>
+      <section className="relative overflow-hidden bg-ink pt-36 pb-24 text-white md:pt-44">
+        <div className="container relative mx-auto px-6 text-center">
+          <ParticleMorph
+            scenes={[{ shape: "family" }, { shape: "shield" }, { shape: "heart" }]}
+            tone={0}
+            density={4.5}
+            className="mx-auto mb-6 h-[170px] w-full max-w-sm md:h-[210px]"
+            label="Dots drawing a parent and child, a shield and a heart"
+          />
+          <h1 className="mx-auto max-w-3xl text-5xl font-semibold tracking-tight md:text-7xl">Fair, simple pricing.</h1>
+          <p className="mx-auto mt-5 max-w-xl text-lg text-white/70">
+            No ads and no data selling, so families and schools are our only customers. Start free; upgrade when you&apos;re ready.
+          </p>
         </div>
       </section>
 
-      {/* Pricing Plans */}
-      <section className="py-20">
-        <div className="container mx-auto px-4">
-          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            {plans.map((plan, index) => {
+      {/* Plans */}
+      <section className="-mt-12 pb-20">
+        <div className="container mx-auto px-6">
+          <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-3">
+            {plans.map((plan) => {
+              const featured = plan.tone === "featured"
+              const school = plan.tone === "school"
               return (
-                <ScrollReveal key={index} delay={index * 0.1}>
-                  <div
-                    className={`relative rounded-xl p-8 h-full flex flex-col transition-all duration-300 border bg-white
-                      ${plan.popular
-                        ? 'hover:shadow-2xl shadow-xl border-2 border-electric'
-                        : 'hover:shadow-lg shadow-sm border-border'
-                      }
-                    `}
-                  >
-                    {plan.popular && (
-                      <div className="absolute top-0 right-0 bg-gradient-to-r from-bluePrimary to-electric text-white px-3 py-1 text-xs font-semibold rounded-bl-lg rounded-tr-lg">
-                        Recommended
-                      </div>
-                    )}
-
-                    <div>
-                      <h3 className="text-xl font-bold mb-2">{plan.name}</h3>
-                      <div className="mb-4">
-                        <div className="flex items-baseline gap-2">
-                          <span className="text-4xl font-bold">{plan.price}</span>
-                          {plan.period && (
-                            <span className="text-foreground/70">{plan.period}</span>
-                          )}
-                        </div>
-                      </div>
-                      <p className="text-foreground/80 mb-6">{plan.description}</p>
-
-                      <ul className="space-y-3 mb-8">
-                        {plan.features.map((feature, i) => (
-                          <li key={i} className="flex items-start">
-                            <div className="mr-3 h-5 w-5 flex-shrink-0 rounded-full bg-emerald/20 text-emerald flex items-center justify-center mt-0.5">
-                              <Check className="h-3 w-3" />
-                            </div>
-                            <span className="text-foreground/90">{feature}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div className="mt-auto">
-                      <Button 
-                        variant={plan.popular ? "glow" : "default"} 
-                        className={`w-full ${
-                          plan.popular
-                            ? 'bg-gradient-to-r from-bluePrimary to-electric text-white hover:opacity-90'
-                            : ''
-                        }`}
-                        asChild={!!plan.ctaLink}
-                      >
-                        {plan.ctaLink ? (
-                          <Link href={plan.ctaLink} target="_blank" rel="noopener noreferrer">{plan.cta}</Link>
-                        ) : (
-                          <span>{plan.cta}</span>
-                        )}
+                <div
+                  key={plan.id}
+                  id={plan.id}
+                  className={`relative flex h-full scroll-mt-32 flex-col rounded-3xl p-8 ${
+                    featured
+                      ? "border-2 border-signal bg-white shadow-xl"
+                      : school
+                        ? "border border-hairline bg-cream shadow-soft"
+                        : "border border-hairline bg-white"
+                  }`}
+                >
+                  {featured && (
+                    <span className="absolute -top-3 left-8 rounded-full bg-signal px-3 py-1 text-xs font-semibold text-white">Most families</span>
+                  )}
+                  {school && (
+                    <span className="absolute -top-3 left-8 rounded-full border border-hairline bg-sun px-3 py-0.5 text-xs font-bold">For schools</span>
+                  )}
+                  <h2 className={`text-xl font-bold ${school ? "text-2xl" : ""}`}>{plan.name}</h2>
+                  <p className="mt-1 text-mute">{plan.description}</p>
+                  <p className="mt-6 flex items-baseline gap-2">
+                    <span className="text-5xl font-bold">{plan.price}</span>
+                    <span className="text-mute">{plan.period}</span>
+                  </p>
+                  <ul className="mt-8 space-y-3">
+                    {plan.features.map((f) => (
+                      <li key={f} className="flex gap-3">
+                        <Check className={`mt-0.5 h-5 w-5 shrink-0 ${featured ? "text-signal" : school ? "text-ink" : "text-safe"}`} />
+                        <span>{f}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-auto pt-10">
+                    {school ? (
+                      <Button asChild variant="sticker" size="lg" className="w-full">
+                        <a href="/schools">
+                          <School className="mr-2 h-4 w-4" /> See the schools programme
+                        </a>
                       </Button>
-                    </div>
+                    ) : (
+                      <WaitlistModal>
+                        <Button variant={featured ? "signal" : "glow"} size="lg" className="w-full">
+                          Join the waitlist <ArrowRight className="ml-2 h-4 w-4" />
+                        </Button>
+                      </WaitlistModal>
+                    )}
                   </div>
-                </ScrollReveal>
+                </div>
               )
             })}
           </div>
+          <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-mute">
+            Prices in Indian rupees. Plans open when eRaksha launches on Google Play.
+          </p>
         </div>
       </section>
 
-      {/* FAQ Section */}
-      <section className="py-20 bg-muted/30">
-        <div className="container mx-auto px-4">
-          <ScrollReveal>
-            <div className="max-w-3xl mx-auto text-center mb-16">
-              <h2 className="text-3xl font-bold mb-6">Pricing Questions</h2>
-              <p className="text-lg text-foreground/80">
-                Everything you need to know about eRaksha pricing and family protection plans.
-              </p>
-            </div>
-          </ScrollReveal>
-
-          <div className="max-w-3xl mx-auto">
-            {faqs.map((item, index) => (
-              <ScrollReveal key={index} delay={index * 0.1}>
-                <div className="mb-6 bg-card rounded-lg p-6 border shadow-sm">
-                  <h3 className="text-lg font-semibold mb-2">{item.question}</h3>
-                  <p className="text-foreground/80">{item.answer}</p>
-                </div>
-              </ScrollReveal>
+      {/* FAQ */}
+      <section className="border-t border-hairline bg-page py-20">
+        <div className="container mx-auto max-w-3xl px-6">
+          <h2 className="mb-10 text-3xl font-bold md:text-4xl">Pricing questions</h2>
+          <div className="divide-y divide-hairline rounded-3xl border border-hairline bg-white">
+            {faqs.map((item) => (
+              <div key={item.question} className="p-6 md:p-8">
+                <h3 className="text-lg font-semibold">{item.question}</h3>
+                <p className="mt-2 text-mute">{item.answer}</p>
+              </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* CTA */}
-      <section className="py-20">
-        <div className="container mx-auto px-4">
-          <ScrollReveal>
-            <div className="max-w-4xl mx-auto bg-card rounded-2xl p-12 text-center shadow-lg border">
-              <h2 className="text-3xl font-bold mb-4">Ready to protect your child?</h2>
-              <p className="text-lg mb-8 text-foreground/80">
-                Start free forever, or unlock full protection with Premium at ₹349/month per child. Launching 14th November 2026.
-              </p>
-              <div className="flex flex-col sm:flex-row justify-center gap-4">
-                <Button variant="glow" size="lg" asChild>
-                  <Link href="https://chat.whatsapp.com/GPwdAcFrLhzFN69qIvPgV0?mode=wwt" target="_blank" rel="noopener noreferrer">
-                    Join the Community
-                  </Link>
-                </Button>
-                <Button variant="outline" size="lg" asChild>
-                  <Link href="https://wa.me/919025867204?text=Hi,%20I%27d%20like%20to%20schedule%20a%20demo%20for%20eRaksha" target="_blank" rel="noopener noreferrer">
-                    Schedule Demo
-                  </Link>
-                </Button>
-              </div>
-            </div>
-          </ScrollReveal>
         </div>
       </section>
     </div>

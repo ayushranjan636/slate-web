@@ -46,6 +46,22 @@ export function FloatingChat() {
     setMounted(true)
   }, [])
 
+  // Questions asked from the page ("Ask anything about eRaksha")
+  useEffect(() => {
+    const w = window as Window & { __erakshaAsk?: string }
+    const handle = (text?: string) => {
+      if (!text) return
+      w.__erakshaAsk = undefined
+      setIsOpen(true)
+      void sendMessage({ text })
+    }
+    if (w.__erakshaAsk) handle(w.__erakshaAsk)
+    const onAsk = (e: Event) => handle((e as CustomEvent<string>).detail)
+    window.addEventListener("eraksha:ask", onAsk)
+    return () => window.removeEventListener("eraksha:ask", onAsk)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
   useEffect(() => {
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight
@@ -73,7 +89,7 @@ export function FloatingChat() {
             onClick={() => setIsOpen(true)}
             size="icon"
             aria-label="Open eRaksha support chat"
-            className="h-14 w-14 rounded-full shadow-2xl bg-gradient-to-r from-bluePrimary to-electric hover:opacity-90 hover:scale-105 transition-all duration-300"
+            className="h-14 w-14 rounded-full shadow-2xl grad-btn hover:scale-105 transition-all duration-300"
           >
             <MessageSquare className="h-6 w-6 text-white" />
           </Button>
@@ -84,7 +100,7 @@ export function FloatingChat() {
       {isOpen && (
         <div className="fixed bottom-6 right-6 z-50 w-[350px] h-[500px] max-w-[calc(100vw-3rem)] max-h-[calc(100vh-3rem)] bg-background border border-border/50 rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-in slide-in-from-bottom-5">
           {/* Header */}
-          <div className="bg-gradient-to-r from-bluePrimary to-electric p-4 flex justify-between items-center text-white">
+          <div className="bg-ink p-4 flex justify-between items-center text-white">
             <div className="flex items-center gap-2">
               <Bot className="h-5 w-5" />
               <h3 className="font-semibold">eRaksha Support</h3>
@@ -123,7 +139,7 @@ export function FloatingChat() {
                         <div
                           className={`max-w-[85%] min-w-0 rounded-2xl px-4 py-2.5 text-sm whitespace-pre-wrap break-words ${
                             m.role === "user"
-                              ? "bg-bluePrimary text-white rounded-tr-sm"
+                              ? "bg-ink text-white rounded-tr-sm"
                               : "bg-card border border-border/50 text-foreground rounded-tl-sm shadow-sm"
                           }`}
                         >
@@ -182,7 +198,7 @@ export function FloatingChat() {
                 type="submit" 
                 size="icon" 
                 disabled={isLoading || !chatInput.trim()}
-                className="rounded-full bg-bluePrimary hover:bg-electric transition-colors"
+                className="rounded-full bg-ink hover:bg-flame transition-colors"
               >
                 <Send className="h-4 w-4 text-white" />
               </Button>

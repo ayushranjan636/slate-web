@@ -24,7 +24,7 @@ export function ShareButton({ title, text, url }: { title: string; text: string;
     <button
       type="button"
       onClick={handleShare}
-      className="flex items-center gap-2 hover:text-blue-primary transition-colors"
+      className="flex items-center gap-2 hover:text-signal transition-colors"
       aria-label={`Share "${title}"`}
     >
       {copied ? <Check className="h-4 w-4" /> : <Share2 className="h-4 w-4" />}

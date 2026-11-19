@@ -75,7 +75,7 @@ export default function PrivacyPolicy() {
               <ScrollReveal>
                 <div className="flex justify-center mb-6">
                   <div className="p-4 bg-blue-primary/10 rounded-full">
-                    <Shield className="h-12 w-12 text-blue-primary" />
+                    <Shield className="h-12 w-12 text-signal" />
                   </div>
                 </div>
                 <h1 className="text-4xl md:text-5xl font-bold mb-4">Privacy Policy</h1>
@@ -83,7 +83,7 @@ export default function PrivacyPolicy() {
                   For SlateMate / eRaksha
                 </p>
                 <p className="text-sm text-foreground/60">
-                  Last updated: September 2026
+                  Last updated: November 2026
                 </p>
               </ScrollReveal>
             </div>
@@ -97,7 +97,7 @@ export default function PrivacyPolicy() {
           <ScrollReveal>
             <section className="mb-12 bg-card p-8 rounded-xl border border-border/30">
               <div className="flex items-start gap-4 mb-4">
-                <Users className="h-6 w-6 text-blue-primary flex-shrink-0 mt-1" />
+                <Users className="h-6 w-6 text-signal flex-shrink-0 mt-1" />
                 <div>
                   <h2 className="text-2xl font-bold mb-4">1. Who We Are</h2>
                   <p className="text-foreground/80 leading-relaxed">
@@ -105,6 +105,30 @@ export default function PrivacyPolicy() {
                   </p>
                 </div>
               </div>
+            </section>
+          </ScrollReveal>
+
+          {/* App data summary (also used for Google Play review) */}
+          <ScrollReveal>
+            <section id="app-data" className="mb-12 scroll-mt-32 rounded-xl border border-hairline bg-white p-8">
+              <h2 className="text-2xl font-bold mb-4">What the eRaksha apps collect</h2>
+              <h3 className="text-lg font-semibold mt-6 mb-2">eRaksha Kids (on a child&apos;s phone)</h3>
+              <ul className="list-disc pl-6 space-y-2 text-foreground/80">
+                <li><strong>Location:</strong> precise and approximate location, including in the background, so the parent can see where the phone is, receive SOS alerts with a location, and get alerts when the phone arrives at or leaves a place they set.</li>
+                <li><strong>App usage:</strong> names of installed apps and minutes used per app per day, so the parent can set limits and allow or block apps.</li>
+                <li><strong>Protection status:</strong> whether protection, safe DNS and uninstall protection are on, battery level, and how many times short videos or a blocked app were stopped (a count only).</li>
+                <li><strong>Accessibility service:</strong> eRaksha uses Android&apos;s Accessibility service only to hide Shorts and Reels buttons, close apps the parent blocked, and stop eRaksha being removed without the parent. It reads on-screen button labels to find these. It does not record the screen, take screenshots, read messages or store what the child types.</li>
+                <li><strong>Messages:</strong> messages the child sends to their parent in the &ldquo;Message my parent&rdquo; chat.</li>
+                <li><strong>Ted (AI buddy):</strong> messages to Ted are sent to OpenAI to generate a reply and are not stored by eRaksha or shown to the parent. If a message suggests the child may be unsafe, Ted shows helpline and SOS information instead of an AI reply. If the child taps &ldquo;Report this reply&rdquo;, the text of Ted&apos;s reply (not the child&apos;s message) is stored so we can review it.</li>
+              </ul>
+              <h3 className="text-lg font-semibold mt-6 mb-2">eRaksha Parents (on a parent&apos;s phone)</h3>
+              <p className="text-foreground/80">Name, email address and, if you sign in by phone, your phone number.</p>
+              <h3 className="text-lg font-semibold mt-6 mb-2">Deleting data</h3>
+              <p className="text-foreground/80">
+                Delete your account in the app (Account &gt; Settings &gt; Delete My Account), or remove a child (Account &gt; Remove next to the child) to delete that child&apos;s data. You can also delete your account at{" "}
+                <a href="https://api.slatemate.in/delete-account" className="text-signal underline underline-offset-2" target="_blank" rel="noopener noreferrer">api.slatemate.in/delete-account</a> or by emailing{" "}
+                <a href="mailto:support@slatemate.in" className="text-signal underline underline-offset-2">support@slatemate.in</a>.
+              </p>
             </section>
           </ScrollReveal>
 
@@ -130,7 +154,7 @@ export default function PrivacyPolicy() {
           <ScrollReveal>
             <section className="mb-12 bg-card p-8 rounded-xl border border-border/30">
               <div className="flex items-start gap-4 mb-4">
-                <Eye className="h-6 w-6 text-blue-primary flex-shrink-0 mt-1" />
+                <Eye className="h-6 w-6 text-signal flex-shrink-0 mt-1" />
                 <div>
                   <h2 className="text-2xl font-bold mb-4">3. Data We Collect</h2>
                   <p className="text-foreground/80 leading-relaxed mb-4">
@@ -165,7 +189,7 @@ export default function PrivacyPolicy() {
                     
                     <div>
                       <h3 className="font-semibold text-foreground mb-2">Support / Contact Data</h3>
-                      <p className="text-foreground/70">When users contact us via <a href="mailto:support@slatemate.in" className="text-blue-primary hover:underline">support@slatemate.in</a> or other channels, we collect the data necessary to respond.</p>
+                      <p className="text-foreground/70">When users contact us via <a href="mailto:support@slatemate.in" className="text-signal hover:underline">support@slatemate.in</a> or other channels, we collect the data necessary to respond.</p>
                     </div>
                   </div>
                 </div>
@@ -185,31 +209,31 @@ export default function PrivacyPolicy() {
                   </p>
                   <ul className="space-y-2 text-foreground/70">
                     <li className="flex items-start">
-                      <span className="text-blue-primary mr-2">•</span>
+                      <span className="text-signal mr-2">•</span>
                       <span>Provide, maintain, and improve the Apps and Website, including adding new features, customising the experience, and fixing bugs.</span>
                     </li>
                     <li className="flex items-start">
-                      <span className="text-blue-primary mr-2">•</span>
+                      <span className="text-signal mr-2">•</span>
                       <span>Enable parent/child supervision: providing parents with reports, screen-time summaries, parental controls, alerts, and customizing child-app experience.</span>
                     </li>
                     <li className="flex items-start">
-                      <span className="text-blue-primary mr-2">•</span>
+                      <span className="text-signal mr-2">•</span>
                       <span>Ensure child safety: monitor usage to detect harmful content, redirect the child to safe educational material, use AI to identify risky behaviour or emotional distress.</span>
                     </li>
                     <li className="flex items-start">
-                      <span className="text-blue-primary mr-2">•</span>
+                      <span className="text-signal mr-2">•</span>
                       <span>Analytics and research (in aggregated/de-identified form) to understand usage patterns, improve AI models, study digital-well-being outcomes.</span>
                     </li>
                     <li className="flex items-start">
-                      <span className="text-blue-primary mr-2">•</span>
+                      <span className="text-signal mr-2">•</span>
                       <span>Manage subscriptions, billing, refunds, and customer support.</span>
                     </li>
                     <li className="flex items-start">
-                      <span className="text-blue-primary mr-2">•</span>
+                      <span className="text-signal mr-2">•</span>
                       <span>Comply with legal, regulatory, audit, security and internal policy obligations.</span>
                     </li>
                     <li className="flex items-start">
-                      <span className="text-blue-primary mr-2">•</span>
+                      <span className="text-signal mr-2">•</span>
                       <span>Communicate with you (parents) about updates, changes to terms or policies, features, and support messages.</span>
                     </li>
                   </ul>
@@ -222,7 +246,7 @@ export default function PrivacyPolicy() {
           <ScrollReveal>
             <section className="mb-12 bg-card p-8 rounded-xl border border-border/30">
               <div className="flex items-start gap-4 mb-4">
-                <Globe className="h-6 w-6 text-blue-primary flex-shrink-0 mt-1" />
+                <Globe className="h-6 w-6 text-signal flex-shrink-0 mt-1" />
                 <div>
                   <h2 className="text-2xl font-bold mb-4">5. Data Sharing, Third-Party Services & Disclosures</h2>
                   <p className="text-foreground/80 leading-relaxed mb-4">
@@ -259,31 +283,31 @@ export default function PrivacyPolicy() {
                   </p>
                   <ul className="space-y-2 text-foreground/70">
                     <li className="flex items-start">
-                      <span className="text-blue-primary mr-2">•</span>
+                      <span className="text-signal mr-2">•</span>
                       <span>A parent or guardian must review these Terms & Conditions and this Privacy Policy and consent on behalf of the child.</span>
                     </li>
                     <li className="flex items-start">
-                      <span className="text-blue-primary mr-2">•</span>
-                      <span>We comply with the <a href="https://support.aiir.com/article/869-google-play-families-policy" target="_blank" rel="noopener noreferrer" className="text-blue-primary hover:underline">Google Play Families policy</a> — we do not collect certain prohibited identifiers from children or transmit Android Advertising ID (AAID).</span>
+                      <span className="text-signal mr-2">•</span>
+                      <span>We comply with the <a href="https://support.aiir.com/article/869-google-play-families-policy" target="_blank" rel="noopener noreferrer" className="text-signal hover:underline">Google Play Families policy</a> — we do not collect certain prohibited identifiers from children or transmit Android Advertising ID (AAID).</span>
                     </li>
                     <li className="flex items-start">
-                      <span className="text-blue-primary mr-2">•</span>
+                      <span className="text-signal mr-2">•</span>
                       <span>We restrict any targeted advertising to children and ensure that any ads or content are age-appropriate and safe.</span>
                     </li>
                     <li className="flex items-start">
-                      <span className="text-blue-primary mr-2">•</span>
+                      <span className="text-signal mr-2">•</span>
                       <span>Parents retain control: the Parent App allows monitoring, setting screen-time, customizing restrictions, viewing reports and insights.</span>
                     </li>
                     <li className="flex items-start">
-                      <span className="text-blue-primary mr-2">•</span>
+                      <span className="text-signal mr-2">•</span>
                       <span>We limit the data collected from the child and ensure data minimisation and secure handling.</span>
                     </li>
                   </ul>
                   <div className="mt-4 p-4 bg-background/50 rounded-lg">
                     <p className="text-sm text-foreground/70">
                       <strong>Related Resources:</strong><br />
-                      • <a href="https://support.google.com/googleplay/android-developer/answer/11043825" target="_blank" rel="noopener noreferrer" className="text-blue-primary hover:underline">Google Play Data Safety Requirements</a><br />
-                      • <a href="https://www.aparlaw.com/post/is-your-app-privacy-policy-compliant-a-legal-guide-for-indian-startups" target="_blank" rel="noopener noreferrer" className="text-blue-primary hover:underline">App Privacy Policy Compliance Guide</a>
+                      • <a href="https://support.google.com/googleplay/android-developer/answer/11043825" target="_blank" rel="noopener noreferrer" className="text-signal hover:underline">Google Play Data Safety Requirements</a><br />
+                      • <a href="https://www.aparlaw.com/post/is-your-app-privacy-policy-compliant-a-legal-guide-for-indian-startups" target="_blank" rel="noopener noreferrer" className="text-signal hover:underline">App Privacy Policy Compliance Guide</a>
                     </p>
                   </div>
                 </div>
@@ -321,21 +345,21 @@ export default function PrivacyPolicy() {
           <ScrollReveal>
             <section className="mb-12 bg-card p-8 rounded-xl border border-border/30">
               <div className="flex items-start gap-4 mb-4">
-                <FileText className="h-6 w-6 text-blue-primary flex-shrink-0 mt-1" />
+                <FileText className="h-6 w-6 text-signal flex-shrink-0 mt-1" />
                 <div>
                   <h2 className="text-2xl font-bold mb-4">8. Data Retention & Deletion</h2>
                   <ul className="space-y-2 text-foreground/70">
                     <li className="flex items-start">
-                      <span className="text-blue-primary mr-2">•</span>
+                      <span className="text-signal mr-2">•</span>
                       <span>We retain personal data for as long as is necessary to fulfil the purposes described (e.g., while the parent-child relationship is active, accounting/billing/legal obligations apply).</span>
                     </li>
                     <li className="flex items-start">
-                      <span className="text-blue-primary mr-2">•</span>
+                      <span className="text-signal mr-2">•</span>
                       <span>If a parent unsubscribes or deletes the child's profile and account, we will securely delete or anonymise the data (subject to any legal, regulatory or internal retention obligations).</span>
                     </li>
                     <li className="flex items-start">
-                      <span className="text-blue-primary mr-2">•</span>
-                      <span>Parents have the right to request deletion or export of their or the child's personal data — contact us via <a href="mailto:support@slatemate.in" className="text-blue-primary hover:underline">support@slatemate.in</a>. We will respond within a reasonable time and in accordance with the <a href="https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf" target="_blank" rel="noopener noreferrer" className="text-blue-primary hover:underline">Digital Personal Data Protection Act, 2023 (DPDPA)</a> in India.</span>
+                      <span className="text-signal mr-2">•</span>
+                      <span>Parents have the right to request deletion or export of their or the child's personal data — contact us via <a href="mailto:support@slatemate.in" className="text-signal hover:underline">support@slatemate.in</a>. We will respond within a reasonable time and in accordance with the <a href="https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf" target="_blank" rel="noopener noreferrer" className="text-signal hover:underline">Digital Personal Data Protection Act, 2023 (DPDPA)</a> in India.</span>
                     </li>
                   </ul>
                 </div>
@@ -368,7 +392,7 @@ export default function PrivacyPolicy() {
           <ScrollReveal>
             <section className="mb-12 bg-gradient-to-br from-orangeLight/10 to-blueLight/10 p-8 rounded-xl border border-border/30">
               <div className="flex items-start gap-4 mb-4">
-                <Users className="h-6 w-6 text-blue-primary flex-shrink-0 mt-1" />
+                <Users className="h-6 w-6 text-signal flex-shrink-0 mt-1" />
                 <div>
                   <h2 className="text-2xl font-bold mb-4">10. Your Rights & Controls</h2>
                   <ul className="space-y-2 text-foreground/70">
@@ -394,7 +418,7 @@ export default function PrivacyPolicy() {
                     </li>
                     <li className="flex items-start">
                       <span className="text-orange mr-2">•</span>
-                      <span>If you believe that we have violated your rights under the DPDPA or other applicable law, you may lodge a complaint with us at <a href="mailto:support@slatemate.in" className="text-blue-primary hover:underline">support@slatemate.in</a>.</span>
+                      <span>If you believe that we have violated your rights under the DPDPA or other applicable law, you may lodge a complaint with us at <a href="mailto:support@slatemate.in" className="text-signal hover:underline">support@slatemate.in</a>.</span>
                     </li>
                   </ul>
                 </div>
@@ -421,7 +445,7 @@ export default function PrivacyPolicy() {
           <ScrollReveal>
             <section className="mb-12 bg-card p-8 rounded-xl border border-border/30">
               <div className="flex items-start gap-4 mb-4">
-                <AlertCircle className="h-6 w-6 text-blue-primary flex-shrink-0 mt-1" />
+                <AlertCircle className="h-6 w-6 text-signal flex-shrink-0 mt-1" />
                 <div>
                   <h2 className="text-2xl font-bold mb-4">12. Changes to This Policy</h2>
                   <p className="text-foreground/80 leading-relaxed">
@@ -451,7 +475,7 @@ export default function PrivacyPolicy() {
           <ScrollReveal>
             <section className="bg-gradient-to-br from-blueLight/15 via-background to-orangeLight/15 p-10 rounded-xl border border-border/30 shadow-lg">
               <div className="flex items-start gap-4">
-                <Mail className="h-8 w-8 text-blue-primary flex-shrink-0 mt-1" />
+                <Mail className="h-8 w-8 text-signal flex-shrink-0 mt-1" />
                 <div>
                   <h2 className="text-2xl font-bold mb-4">14. Contact Us</h2>
                   <p className="text-foreground/80 leading-relaxed mb-4">
@@ -460,10 +484,10 @@ export default function PrivacyPolicy() {
                   <div className="bg-card p-6 rounded-lg border border-border/30">
                     <p className="font-semibold text-lg mb-2">SlateMate</p>
                     <p className="text-foreground/70 mb-1">
-                      Email: <a href="mailto:support@slatemate.in" className="text-blue-primary hover:underline font-medium">support@slatemate.in</a>
+                      Email: <a href="mailto:support@slatemate.in" className="text-signal hover:underline font-medium">support@slatemate.in</a>
                     </p>
                     <p className="text-foreground/70">
-                      Website: <a href="https://www.slatemate.in" target="_blank" rel="noopener noreferrer" className="text-blue-primary hover:underline font-medium">https://www.slatemate.in</a>
+                      Website: <a href="https://www.slatemate.in" target="_blank" rel="noopener noreferrer" className="text-signal hover:underline font-medium">https://www.slatemate.in</a>
                     </p>
                   </div>
                 </div>
@@ -477,16 +501,16 @@ export default function PrivacyPolicy() {
               <h3 className="text-xl font-bold mb-4">Additional Resources & Compliance</h3>
               <div className="space-y-2">
                 <p className="text-sm text-foreground/70">
-                  📄 <a href="https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf" target="_blank" rel="noopener noreferrer" className="text-blue-primary hover:underline">Digital Personal Data Protection Act, 2023 (DPDPA)</a>
+                  📄 <a href="https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf" target="_blank" rel="noopener noreferrer" className="text-signal hover:underline">Digital Personal Data Protection Act, 2023 (DPDPA)</a>
                 </p>
                 <p className="text-sm text-foreground/70">
-                  📱 <a href="https://support.aiir.com/article/869-google-play-families-policy" target="_blank" rel="noopener noreferrer" className="text-blue-primary hover:underline">Google Play Families Policy</a>
+                  📱 <a href="https://support.aiir.com/article/869-google-play-families-policy" target="_blank" rel="noopener noreferrer" className="text-signal hover:underline">Google Play Families Policy</a>
                 </p>
                 <p className="text-sm text-foreground/70">
-                  🔒 <a href="https://support.google.com/googleplay/android-developer/answer/11043825" target="_blank" rel="noopener noreferrer" className="text-blue-primary hover:underline">Google Play Data Safety Section Requirements</a>
+                  🔒 <a href="https://support.google.com/googleplay/android-developer/answer/11043825" target="_blank" rel="noopener noreferrer" className="text-signal hover:underline">Google Play Data Safety Section Requirements</a>
                 </p>
                 <p className="text-sm text-foreground/70">
-                  ⚖️ <a href="https://www.aparlaw.com/post/is-your-app-privacy-policy-compliant-a-legal-guide-for-indian-startups" target="_blank" rel="noopener noreferrer" className="text-blue-primary hover:underline">App Privacy Policy Compliance Guide for Indian Startups</a>
+                  ⚖️ <a href="https://www.aparlaw.com/post/is-your-app-privacy-policy-compliant-a-legal-guide-for-indian-startups" target="_blank" rel="noopener noreferrer" className="text-signal hover:underline">App Privacy Policy Compliance Guide for Indian Startups</a>
                 </p>
               </div>
             </section>

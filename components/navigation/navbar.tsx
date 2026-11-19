@@ -9,6 +9,7 @@ import { Menu, ChevronDown, X, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
 import { WaitlistModal } from "@/components/modals/waitlist-modal"
+import { LaunchBanner } from "@/components/sections/launch"
 
 type NavItem = {
   title: string
@@ -18,9 +19,8 @@ type NavItem = {
 
 const navItems: NavItem[] = [
   { title: "eRaksha", href: "/product" },
-  { title: "Features", href: "/features" },
+  { title: "Schools", href: "/schools" },
   { title: "Pricing", href: "/pricing" },
-  { title: "Resources", href: "/resources" },
   { title: "About", href: "/about" },
 ]
 
@@ -57,14 +57,16 @@ export function Navbar() {
 
   return (
     <>
+      <div className="fixed inset-x-0 top-0 z-40">
+      <LaunchBanner />
       <header
-        className="fixed top-4 left-1/2 -translate-x-1/2 w-[92%] md:w-[75%] max-w-4xl z-40 transition-all duration-500 ease-in-out"
+        className="mx-auto mt-3 w-[92%] md:w-[75%] max-w-4xl transition-all duration-500 ease-in-out"
       >
         <div
           className={`transition-all duration-500 ease-in-out rounded-2xl border px-4 md:px-6 shadow-[0_2px_15px_-3px_rgba(0,0,0,0.07),0_10px_20px_-2px_rgba(0,0,0,0.04)] ${
             isScrolled 
-              ? "bg-background/80 backdrop-blur-xl border-border/50 py-3" 
-              : "bg-background/50 backdrop-blur-md border-border/30 py-4"
+              ? "bg-white/90 backdrop-blur-xl border-hairline py-2.5" 
+              : "bg-white/80 backdrop-blur-md border-hairline py-3"
           }`}
         >
           <div className="flex items-center justify-between">
@@ -122,7 +124,7 @@ export function Navbar() {
                     {pathname === item.href && (
                       <motion.div
                         layoutId="navbar-indicator"
-                        className="absolute bottom-0 left-0 right-0 h-[2px] bg-gradient-to-r from-bluePrimary to-electric"
+                        className="absolute bottom-0 left-0 right-0 h-[2px] grad-rule"
                         transition={{ type: "spring", stiffness: 500, damping: 30 }}
                       />
                     )}
@@ -138,7 +140,7 @@ export function Navbar() {
                 <Button
                   variant="glow"
                   size="sm"
-                  className="hidden lg:inline-flex bg-gradient-to-r from-bluePrimary to-electric hover:opacity-90 text-white border-0 text-xs px-4 shadow-lg hover:shadow-xl transition-all duration-300"
+                  className="hidden lg:inline-flex grad-btn text-xs px-4 text-white"
                 >
                   Join Waitlist <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
                 </Button>
@@ -158,6 +160,7 @@ export function Navbar() {
           </div>
         </div>
       </header>
+      </div>
 
       {/* Mobile Menu - Dropdown Style */}
       <motion.div
@@ -167,13 +170,13 @@ export function Navbar() {
           opacity: isMobileMenuOpen ? 1 : 0
         }}
         transition={{ duration: 0.3, ease: "easeInOut" }}
-        className="fixed top-24 left-1/2 -translate-x-1/2 w-[90%] max-w-3xl z-30 lg:hidden overflow-hidden"
+        className="fixed top-32 left-1/2 -translate-x-1/2 w-[90%] max-w-3xl z-30 lg:hidden overflow-hidden"
       >
         <div className="bg-background/80 backdrop-blur-xl rounded-2xl border border-border/30 shadow-[0_2px_15px_-3px_rgba(0,0,0,0.07),0_10px_20px_-2px_rgba(0,0,0,0.04)]">
           <nav className="p-6 flex flex-col gap-2">
             {/* Mobile IITMIC badge */}
             <div className="flex justify-center mb-3 sm:hidden">
-              <div className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-gradient-to-r from-electric/10 to-emerald/10 border border-electric/30 text-[11px] font-semibold tracking-wide text-electric">
+              <div className="flex items-center gap-1 px-2.5 py-1 rounded-full bg-cream border border-sun/50 text-[11px] font-semibold tracking-wide text-ember">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald animate-pulse" />
                 IITMIC Incubated
               </div>
@@ -206,7 +209,7 @@ export function Navbar() {
                   href={item.href}
                   className={`py-3 px-4 rounded-xl text-base font-medium text-center transition-all duration-300 ${
                     pathname === item.href 
-                      ? "bg-gradient-to-r from-electric/15 to-bluePrimary/15 text-electric border border-electric/30" 
+                      ? "bg-ink text-white border border-ink" 
                       : "text-foreground hover:bg-muted/50 border border-transparent hover:border-border/30"
                   }`}
                   onClick={() => setIsMobileMenuOpen(false)}
@@ -217,21 +220,11 @@ export function Navbar() {
             })}
 
             {/* Mobile CTA */}
-            <Button
-              variant="glow"
-              size="lg"
-              asChild
-              className="mt-3 bg-gradient-to-r from-bluePrimary to-electric text-white border-0 w-full"
-            >
-              <Link
-                href="https://chat.whatsapp.com/GPwdAcFrLhzFN69qIvPgV0?mode=wwt"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                Get Started Free <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-            </Button>
+            <WaitlistModal>
+              <Button variant="glow" size="lg" className="mt-3 w-full">
+                Join the waitlist <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
+            </WaitlistModal>
           </nav>
         </div>
       </motion.div>

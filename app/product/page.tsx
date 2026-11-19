@@ -3,14 +3,22 @@ import Link from "next/link"
 import { ScrollReveal } from "@/components/animations/scroll-reveal"
 import { WaitlistModal } from "@/components/modals/waitlist-modal"
 import { Button } from "@/components/ui/button"
-import { Shield, Brain, ArrowRight } from "lucide-react"
+import { ArrowRight, Check, X, Lock, MapPin, Trash2, Ban, Server, MessageCircle } from "lucide-react"
+import Image from "next/image"
+import { Contour } from "@/components/brand/contour"
+import { PhoneShot } from "@/components/brand/phone-shot"
+import { ShortsFeed } from "@/components/motion/shorts-feed"
+import { PairingLine } from "@/components/motion/pairing-line"
+import { PARENT_SCREENS, CHILD_SCREENS, PARENT_CAN_SEE, PARENT_CANT_SEE, SHORTS_POINTS } from "@/lib/eraksha-content"
+import { PRICING } from "@/lib/site-config"
 import { Breadcrumbs, JsonLd } from "@/components/seo/json-ld"
-import { BRAND, ORG_ID, SITE_URL } from "@/lib/seo"
+import { ORG_ID, SITE_URL } from "@/lib/seo"
+import { ParticleMorph } from "@/components/motion/particle-morph"
 
 export const metadata: Metadata = {
   title: "eRaksha – AI Child Safety & Parental Control App",
   description:
-    "eRaksha combines DNS filtering with a caring AI companion to protect kids from harmful content and cyberbullying and build healthy digital habits.",
+    "eRaksha is two apps: eRaksha Parents shows protection, app rules and weekly patterns; eRaksha Kids explains every block, offers quests and a breather, and never spies. Shorts & Reels blocking included.",
   keywords: [
     "eRaksha",
     "child safety software",
@@ -61,24 +69,28 @@ export const metadata: Metadata = {
 // Visible on the page AND used for FAQPage schema (Google requires both to match).
 const productFaqs = [
   {
-    q: "What is eRaksha and how does it protect children online?",
-    a: "eRaksha is an AI-powered child safety app from India. It combines DNS filtering, which blocks pornography, scams, violence and malware before they load, with an AI companion that explains in kid-friendly language why something was blocked and offers emotional support.",
+    q: "What is eRaksha?",
+    a: "eRaksha is a child-safety app from India made of two apps. eRaksha Parents goes on the parent's phone and shows protection status, app rules and weekly patterns. eRaksha Kids goes on the child's phone: it filters harmful sites, applies the parent's app rules, explains every block kindly and offers quests, a breather and a chat buddy called Ted.",
   },
   {
-    q: "How is eRaksha different from other parental control apps?",
-    a: "Traditional parental controls only block. eRaksha also guides: its AI companion explains decisions, supports children emotionally and nudges them toward healthier habits, while parents get Safety, Focus and Emotional Balance scores instead of invasive message logs.",
+    q: "Can eRaksha block Instagram Reels and YouTube Shorts without blocking the whole app?",
+    a: "Yes. One switch in eRaksha Parents hides the Shorts, Reels and Spotlight buttons and closes short videos in YouTube, Instagram, Snapchat, Facebook and X, while the rest of each app keeps working. Apps that are all short videos, like Moj and ShareChat, are blocked outright.",
   },
   {
-    q: "Does eRaksha read my child's private messages?",
-    a: "No. eRaksha never reads or records private messages, camera feeds or calls. It works on web domains, app categories and usage patterns only, and all data is stored on servers in India in line with the DPDP Act 2023.",
+    q: "Does eRaksha read my child's messages or record the screen?",
+    a: "No. eRaksha never reads messages on WhatsApp, Instagram or any other app, never sees photos, contacts or what your child types, and never takes screenshots or records the screen. Your child can see exactly what you can and can't see inside eRaksha Kids.",
   },
   {
     q: "How much does eRaksha cost?",
-    a: "eRaksha has a Free plan that is free forever and a Premium plan at ₹349 per month per child, which adds advanced DNS protection, the full AI companion, emotion-based alerts and the parent dashboard.",
+    a: `eRaksha has a Free plan that is free forever and a Premium plan at ₹${PRICING.premiumMonthly} per month per child. Schools can roll it out to every enrolled child at ₹${PRICING.schoolPerChildYear.toLocaleString("en-IN")} per child per year.`,
   },
   {
-    q: "When does eRaksha launch?",
-    a: "eRaksha officially launches on 14th November 2026. Families can join the waitlist today for early access.",
+    q: "When can I download eRaksha?",
+    a: "Very soon. We planned to launch on 14 November 2026 and are taking a few extra days to finish Google Play review and final testing. Join the waitlist and you'll get it first.",
+  },
+  {
+    q: "Which phones does eRaksha work on?",
+    a: "eRaksha works on Android phones running Android 10 or newer. iPhone and web support are planned.",
   },
 ]
 
@@ -89,7 +101,7 @@ const structuredData = {
       "@id": `${SITE_URL}/product#software`,
       name: "eRaksha",
       description:
-        "AI-powered child safety and parental control app combining DNS filtering, an AI companion for children and a parent dashboard.",
+        "Child-safety app for families: eRaksha Parents (protection status, app rules, weekly patterns) and eRaksha Kids (web filter, Shorts and Reels blocking, kind block screens, quests).",
       url: `${SITE_URL}/product`,
       image: `${SITE_URL}/og-image.jpg`,
       applicationCategory: "LifestyleApplication",
@@ -97,41 +109,26 @@ const structuredData = {
       operatingSystem: "Android",
       inLanguage: "en-IN",
       countriesSupported: "IN",
-      releaseNotes: `Official launch on ${BRAND.launchDateLabel}`,
-      datePublished: BRAND.launchDate,
       offers: [
-        {
-          "@type": "Offer",
-          name: "Free Plan",
-          price: "0",
-          priceCurrency: "INR",
-          availability: "https://schema.org/PreOrder",
-          availabilityStarts: BRAND.launchDate,
-          url: `${SITE_URL}/pricing`,
-        },
+        { "@type": "Offer", name: "Free Plan", price: "0", priceCurrency: "INR", availability: "https://schema.org/PreOrder", url: `${SITE_URL}/pricing` },
         {
           "@type": "Offer",
           name: "Premium Plan",
-          price: String(BRAND.pricing.premiumMonthly),
+          price: String(PRICING.premiumMonthly),
           priceCurrency: "INR",
           availability: "https://schema.org/PreOrder",
-          availabilityStarts: BRAND.launchDate,
           url: `${SITE_URL}/pricing`,
-          priceSpecification: {
-            "@type": "UnitPriceSpecification",
-            price: String(BRAND.pricing.premiumMonthly),
-            priceCurrency: "INR",
-            unitText: "per month per child",
-            billingDuration: "P1M",
-          },
+          priceSpecification: { "@type": "UnitPriceSpecification", price: String(PRICING.premiumMonthly), priceCurrency: "INR", unitText: "per month per child", billingDuration: "P1M" },
         },
       ],
       featureList: [
-        "DNS content filtering",
-        "AI companion for children",
-        "Parent dashboard with Safety, Focus and Emotional Balance scores",
-        "Screen time and habit building",
-        "Privacy-first: no ads, no data selling, data stored in India",
+        "Web filter for adult and harmful sites",
+        "Allow, limit or block any app",
+        "Shorts and Reels blocking without blocking the whole app",
+        "Uninstall lock, location and SOS",
+        "Weekly patterns for parents",
+        "Kind block screens, quests and a 30-second breather for children",
+        "No message reading, no screenshots",
       ],
       publisher: { "@id": ORG_ID },
       isFamilyFriendly: true,
@@ -140,268 +137,216 @@ const structuredData = {
     {
       "@type": "FAQPage",
       "@id": `${SITE_URL}/product#faq`,
-      mainEntity: productFaqs.map((f) => ({
-        "@type": "Question",
-        name: f.q,
-        acceptedAnswer: { "@type": "Answer", text: f.a },
-      })),
+      mainEntity: productFaqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
     },
   ],
 }
+
+const privacyFacts = [
+  { icon: Ban, title: "No ads. No data selling.", body: "eRaksha is paid for by families and schools, never by advertisers." },
+  { icon: Server, title: "Your family's data stays in India", body: "eRaksha stores family data on servers in India, designed for the DPDP Act." },
+  { icon: MessageCircle, title: "Ted's chats stay private", body: "Messages to Ted are sent to our AI provider only to write a reply. They aren't saved by eRaksha or shown to parents." },
+  { icon: Lock, title: "Accessibility, used narrowly", body: "Only to hide Shorts and Reels buttons, close apps you blocked and stop eRaksha being removed. It never records the screen." },
+  { icon: MapPin, title: "Location for safety, nothing else", body: "So you can find the phone, get SOS alerts with a location, and know when it reaches a place you set." },
+  { icon: Trash2, title: "Delete everything, any time", body: "Delete your account in the app or at api.slatemate.in/delete-account, and all your children's data goes with it." },
+]
 
 export default function ProductPage() {
   return (
     <>
       <Breadcrumbs items={[{ name: "Product", path: "/product" }]} />
       <JsonLd data={structuredData} />
-      
-      <div>
-        {/* Hero Section */}
-        <section className="pt-32 pb-24 md:pt-40 md:pb-32 bg-gradient-to-br from-blueLight/15 via-background to-orangeLight/10">
-          <div className="container mx-auto px-6">
-            <div className="max-w-3xl mx-auto text-center">
-              <h1 className="text-5xl md:text-6xl font-bold mb-6">
-                <span className="bg-gradient-to-r from-electric to-emerald bg-clip-text text-transparent">
-                  eRaksha
-                </span>
-              </h1>
-              <p className="text-xl md:text-2xl text-foreground/80 mb-4">
-                AI-powered digital companion that protects, guides, and inspires children online
-              </p>
-              <p className="text-base md:text-lg text-foreground/70 mb-8 max-w-2xl mx-auto">
-                eRaksha is an AI-powered child safety app from India that combines DNS filtering with a caring AI
-                companion and a parent dashboard. It blocks harmful content, explains why in kid-friendly language,
-                and helps children build healthier digital habits. Free forever, or Premium at ₹349/month per child —
-                launching {BRAND.launchDateLabel}.
-              </p>
-              <div className="flex flex-col sm:flex-row justify-center gap-4">
-                <WaitlistModal>
-                  <Button variant="glow" size="lg" className="cursor-pointer">
-                    Join Waitlist
-                  </Button>
-                </WaitlistModal>
-                <Button variant="outline" size="lg" asChild>
-                  <Link href="https://wa.me/919025867204?text=Hi,%20I%27d%20like%20to%20schedule%20a%20demo%20for%20eRaksha" target="_blank" rel="noopener noreferrer">Schedule Demo</Link>
+
+      {/* Hero */}
+      <section className="relative overflow-hidden bg-ink pt-36 pb-20 text-white md:pt-44 md:pb-28">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(40%_50%_at_75%_50%,rgba(249,189,96,0.14),transparent_70%)]" />
+        <div className="container relative mx-auto grid items-center gap-12 px-6 lg:grid-cols-2">
+          <div>
+            <h1 className="text-6xl font-semibold leading-none tracking-tight md:text-8xl">eRaksha</h1>
+            <p className="mt-6 text-2xl font-semibold md:text-3xl">Two apps. One family. No secret spying.</p>
+            <p className="mt-5 max-w-xl text-lg text-white/70">
+              eRaksha Parents goes on your phone. eRaksha Kids goes on your child&apos;s. Together they filter harmful sites,
+              set fair rules for every app, switch off Shorts and Reels, and turn every block into a kind moment instead of a fight.
+            </p>
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <WaitlistModal>
+                <Button size="lg" className="h-14 bg-white px-8 text-base text-ink hover:bg-sun hover:text-ink">
+                  Join the waitlist <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
+              </WaitlistModal>
+              <Button asChild variant="outline" size="lg" className="h-14 border-white/40 px-7 text-base text-white hover:bg-white hover:text-ink">
+                <a href="/#film">Watch the film</a>
+              </Button>
+            </div>
+          </div>
+          <ParticleMorph
+            scenes={[{ shape: "logoParents", box: { x: 0.04, y: 0.2, w: 0.92, h: 0.55 } }, { shape: "family" }, { shape: "logoKids", box: { x: 0.04, y: 0.2, w: 0.92, h: 0.55 } }, { shape: "together" }]}
+            tone={0}
+            density={4.5}
+            className="h-[320px] w-full md:h-[440px]"
+            label="Dots drawing the eRaksha Parents logo, a parent and child, and the eRaksha Kids logo"
+          />
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section className="border-b border-hairline bg-white py-20" aria-labelledby="how">
+        <div className="container mx-auto px-6">
+          <div className="flex flex-col items-start justify-between gap-8 md:flex-row md:items-center">
+            <h2 id="how" className="text-3xl font-bold md:text-4xl">Set up in three steps</h2>
+            <PairingLine />
+          </div>
+          <ol className="mt-10 grid gap-px overflow-hidden rounded-3xl border border-hairline bg-hairline md:grid-cols-3">
+            {[
+              ["Install eRaksha Parents", "On your own Android phone. Sign in with email, phone or Google."],
+              ["Pair your child's phone", "Install eRaksha Kids on their phone and enter the 6-digit code from your app."],
+              ["Agree the rules together", "Turn on the web filter, set app limits, switch off Shorts. Your child sees exactly what changed."],
+            ].map(([t, b], i) => (
+              <li key={t} className="bg-white p-8">
+                <span className="text-sm font-semibold text-signal">0{i + 1}</span>
+                <h3 className="mt-3 text-xl font-semibold">{t}</h3>
+                <p className="mt-2 text-mute">{b}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Parents app */}
+      <section className="relative overflow-hidden bg-ink py-20 text-white md:py-28" aria-labelledby="parents-app">
+        <div className="container mx-auto px-6">
+          <div className="mb-12 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-2xl">
+              <Image src="/brand/eraksha-parent-icon.png" alt="" width={56} height={56} className="rounded-2xl" />
+              <h2 id="parents-app" className="mt-5 text-4xl font-semibold tracking-tight md:text-5xl">On your phone: eRaksha Parents</h2>
+              <p className="mt-4 text-lg text-white/70">Calm, clear and never creepy. Everything you need to know they&apos;re safe, nothing that reads their private life.</p>
+            </div>
+          </div>
+          <div className="rail -mx-6 flex gap-6 overflow-x-auto px-6 pb-2 lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-0">
+            {PARENT_SCREENS.map((sc) => (
+              <figure key={sc.src} className="w-[240px] shrink-0 lg:w-auto">
+                <PhoneShot src={sc.phone} alt={`${sc.title}. ${sc.body}`} fade="dark" sizes="240px" />
+                <figcaption className="mt-4">
+                  <p className="font-semibold">{sc.title}</p>
+                  <p className="mt-1 text-sm text-white/60">{sc.body}</p>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Kids app */}
+      <section className="relative overflow-hidden bg-cream py-28 md:py-36" aria-labelledby="kids-app">
+        <div className="container mx-auto px-6">
+          <div className="mb-12 max-w-2xl">
+            <Image src="/brand/eraksha-child-icon.png" alt="" width={56} height={56} className="rounded-2xl border border-hairline" />
+            <h2 id="kids-app" className="mt-5 text-4xl font-semibold tracking-tight md:text-5xl">On their phone: eRaksha Kids</h2>
+            <p className="mt-4 text-lg text-ink/70">Playful, kind and honest. It never calls them a kid, never scolds, and always says why.</p>
+          </div>
+          <div className="rail -mx-6 flex gap-6 overflow-x-auto px-6 pb-4 lg:mx-0 lg:grid lg:grid-cols-5 lg:overflow-visible lg:px-0">
+            {CHILD_SCREENS.map((sc) => (
+              <figure key={sc.src} className="w-[240px] shrink-0 lg:w-auto">
+                <div className="overflow-hidden rounded-[1.6rem]">
+                  <PhoneShot src={sc.phone} alt={`${sc.title}. ${sc.body}`} sizes="240px" />
+                </div>
+                <figcaption className="mt-4">
+                  <p className="text-lg font-bold">{sc.title}</p>
+                  <p className="mt-1 text-sm text-ink/70">{sc.body}</p>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Shorts */}
+      <section className="bg-white py-28 md:py-36" aria-labelledby="shorts">
+        <div className="container mx-auto grid items-start gap-12 px-6 lg:grid-cols-[1fr_1.3fr]">
+          <div>
+            <span className="inline-flex rounded-full bg-signal px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white">New</span>
+            <h2 id="shorts" className="mt-5 text-4xl font-semibold tracking-tight md:text-5xl">Shorts and Reels, off. Everything else, on.</h2>
+            <p className="mt-4 text-lg text-mute">The endless scroll is the part parents worry about most. Now it&apos;s one switch.</p>
+            <ShortsFeed className="mt-10 lg:ml-0" />
+          </div>
+          <dl className="grid gap-x-8 gap-y-8 sm:grid-cols-2">
+            {SHORTS_POINTS.map((p) => (
+              <div key={p.title} className="border-t-2 border-signal/30 pt-4">
+                <dt className="font-semibold">{p.title}</dt>
+                <dd className="mt-1.5 text-mute">{p.body}</dd>
               </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+
+      {/* Transparency */}
+      <section className="bg-cream py-20 md:py-24" aria-labelledby="see">
+        <div className="container mx-auto px-6">
+          <h2 id="see" className="mx-auto max-w-2xl text-center text-4xl font-semibold tracking-tight md:text-5xl">What you can see. What you can&apos;t.</h2>
+          <p className="mx-auto mt-4 max-w-xl text-center text-lg text-ink/70">The same list your child sees inside eRaksha Kids.</p>
+          <div className="mx-auto mt-12 grid max-w-5xl gap-6 md:grid-cols-2">
+            <div className="overflow-hidden rounded-3xl border border-hairline bg-white shadow-soft">
+              <h3 className="border-b border-hairline px-6 py-4 text-2xl font-bold">You can see</h3>
+              <ul className="space-y-3 p-6">{PARENT_CAN_SEE.map((t) => <li key={t} className="flex gap-3"><Check className="mt-0.5 h-5 w-5 shrink-0 text-safe" />{t}</li>)}</ul>
+            </div>
+            <div className="overflow-hidden rounded-3xl border border-hairline bg-white shadow-soft">
+              <h3 className="border-b border-hairline bg-sun px-6 py-4 text-2xl font-bold">You can&apos;t see</h3>
+              <ul className="space-y-3 p-6">{PARENT_CANT_SEE.map((t) => <li key={t} className="flex gap-3"><X className="mt-0.5 h-5 w-5 shrink-0 text-rasp" />{t}</li>)}</ul>
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Problem Section */}
-        <section className="py-20 bg-muted/30">
-          <div className="container mx-auto px-6">
-            <div className="max-w-3xl mx-auto text-center">
-              <ScrollReveal>
-                <h2 className="text-3xl font-bold mb-6">The Challenge</h2>
-                <p className="text-lg text-foreground/80 mb-12">
-                  Children face online dangers while parents struggle with traditional blocking tools that don't explain or educate.
-                </p>
-                <div className="grid md:grid-cols-3 gap-8">
-                  <div className="text-center bg-card p-8 rounded-xl border border-border/30 hover:shadow-[0_0_30px_rgba(249,189,96,0.3)] transition-all duration-500">
-                    <div className="text-3xl font-bold text-destructive mb-2">67%</div>
-                    <p className="text-sm text-foreground/70">encounter harmful content (McAfee India, 2023)</p>
-                  </div>
-                  <div className="text-center bg-card p-8 rounded-xl border border-border/30 hover:shadow-[0_0_30px_rgba(115,158,254,0.3)] transition-all duration-500">
-                    <div className="text-3xl font-bold text-destructive mb-2">1 in 3</div>
-                    <p className="text-sm text-foreground/70">face cyberbullying or online threats (CRY India, 2023)</p>
-                  </div>
-                  <div className="text-center bg-card p-8 rounded-xl border border-border/30 hover:shadow-[0_0_30px_rgba(249,189,96,0.3)] transition-all duration-500">
-                    <div className="text-3xl font-bold text-destructive mb-2">84%</div>
-                    <p className="text-sm text-foreground/70">of parents feel helpless (eRaksha Parent Survey, 2025)</p>
-                  </div>
-                </div>
-              </ScrollReveal>
-            </div>
+      {/* Privacy */}
+      <section className="bg-white py-28 md:py-36" aria-labelledby="privacy">
+        <div className="container mx-auto px-6">
+          <div className="mb-12 max-w-2xl">
+            <h2 id="privacy" className="text-4xl font-semibold tracking-tight md:text-5xl">Privacy you can check, not just trust.</h2>
+            <p className="mt-4 text-lg text-mute">The full detail is in our <Link href="/privacy" className="font-semibold text-signal underline-offset-4 hover:underline">privacy policy</Link>.</p>
           </div>
-        </section>
-
-        {/* Core Areas Section */}
-        <section className="py-24">
-          <div className="container mx-auto px-6">
-            <div className="max-w-6xl mx-auto">
-              <ScrollReveal>
-                <div className="text-center mb-16">
-                  <h2 className="text-4xl font-bold mb-6">Core Areas of eRaksha</h2>
-                  <p className="text-xl text-foreground/80 max-w-3xl mx-auto">
-                    A comprehensive platform designed for schools, parents, and students.
-                  </p>
-                </div>
-              </ScrollReveal>
-
-              <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-                <ScrollReveal delay={0.1}>
-                  <div className="bg-gradient-to-br from-blueLight/10 to-electric/5 p-8 rounded-2xl border border-electric/20 hover:shadow-lg transition-all h-full">
-                    <div className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center mb-6 shadow-sm border border-electric/10">
-                      <Shield className="h-8 w-8 text-electric" />
-                    </div>
-                    <h3 className="text-2xl font-bold mb-4">Digital Safety</h3>
-                    <ul className="space-y-3 text-foreground/80">
-                      <li className="flex items-start"><ArrowRight className="h-5 w-5 mr-2 text-electric shrink-0 mt-0.5" /> Harmful content detection</li>
-                      <li className="flex items-start"><ArrowRight className="h-5 w-5 mr-2 text-electric shrink-0 mt-0.5" /> Online risk monitoring</li>
-                      <li className="flex items-start"><ArrowRight className="h-5 w-5 mr-2 text-electric shrink-0 mt-0.5" /> Safe internet engagement</li>
-                    </ul>
-                  </div>
-                </ScrollReveal>
-                
-                <ScrollReveal delay={0.2}>
-                  <div className="bg-gradient-to-br from-emerald/10 to-green-500/5 p-8 rounded-2xl border border-emerald/20 hover:shadow-lg transition-all h-full">
-                    <div className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center mb-6 shadow-sm border border-emerald/10">
-                      <svg className="w-8 h-8 text-emerald" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" /></svg>
-                    </div>
-                    <h3 className="text-2xl font-bold mb-4">Parent Engagement</h3>
-                    <ul className="space-y-3 text-foreground/80">
-                      <li className="flex items-start"><ArrowRight className="h-5 w-5 mr-2 text-emerald shrink-0 mt-0.5" /> Parent dashboard</li>
-                      <li className="flex items-start"><ArrowRight className="h-5 w-5 mr-2 text-emerald shrink-0 mt-0.5" /> Progress tracking</li>
-                      <li className="flex items-start"><ArrowRight className="h-5 w-5 mr-2 text-emerald shrink-0 mt-0.5" /> Awareness and guidance</li>
-                    </ul>
-                  </div>
-                </ScrollReveal>
-
-                <ScrollReveal delay={0.3}>
-                  <div className="bg-gradient-to-br from-orangeLight/10 to-orange/5 p-8 rounded-2xl border border-orange/20 hover:shadow-lg transition-all h-full">
-                    <div className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center mb-6 shadow-sm border border-orange/10">
-                      <Brain className="h-8 w-8 text-orange" />
-                    </div>
-                    <h3 className="text-2xl font-bold mb-4">Child Wellbeing</h3>
-                    <ul className="space-y-3 text-foreground/80">
-                      <li className="flex items-start"><ArrowRight className="h-5 w-5 mr-2 text-orange shrink-0 mt-0.5" /> Behavioural trend identification</li>
-                      <li className="flex items-start"><ArrowRight className="h-5 w-5 mr-2 text-orange shrink-0 mt-0.5" /> Early warning indicators</li>
-                      <li className="flex items-start"><ArrowRight className="h-5 w-5 mr-2 text-orange shrink-0 mt-0.5" /> Child support mechanisms</li>
-                    </ul>
-                  </div>
-                </ScrollReveal>
-
-                <ScrollReveal delay={0.4}>
-                  <div className="bg-gradient-to-br from-purple-500/10 to-pink-500/5 p-8 rounded-2xl border border-purple-500/20 hover:shadow-lg transition-all h-full">
-                    <div className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center mb-6 shadow-sm border border-purple-500/10">
-                      <svg className="w-8 h-8 text-purple-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" /></svg>
-                    </div>
-                    <h3 className="text-2xl font-bold mb-4">School Dashboard</h3>
-                    <ul className="space-y-3 text-foreground/80">
-                      <li className="flex items-start"><ArrowRight className="h-5 w-5 mr-2 text-purple-500 shrink-0 mt-0.5" /> Institution-level insights</li>
-                      <li className="flex items-start"><ArrowRight className="h-5 w-5 mr-2 text-purple-500 shrink-0 mt-0.5" /> Student wellbeing reports</li>
-                      <li className="flex items-start"><ArrowRight className="h-5 w-5 mr-2 text-purple-500 shrink-0 mt-0.5" /> Intervention tracking</li>
-                    </ul>
-                  </div>
-                </ScrollReveal>
+          <div className="grid gap-px overflow-hidden rounded-3xl border border-hairline bg-hairline md:grid-cols-2 lg:grid-cols-3">
+            {privacyFacts.map((f) => (
+              <div key={f.title} className="bg-white p-8">
+                <f.icon className="h-6 w-6 text-signal" aria-hidden="true" />
+                <h3 className="mt-4 text-lg font-semibold">{f.title}</h3>
+                <p className="mt-2 text-mute">{f.body}</p>
               </div>
-            </div>
+            ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Data Safety & Security */}
-        <section className="py-24 bg-zinc-950 text-white relative overflow-hidden">
-          <div className="absolute inset-0 z-0">
-            <div className="absolute top-0 right-0 w-96 h-96 bg-electric/10 blur-3xl rounded-full" />
-            <div className="absolute bottom-0 left-0 w-96 h-96 bg-emerald/10 blur-3xl rounded-full" />
-          </div>
-          <div className="container mx-auto px-6 relative z-10">
-            <ScrollReveal>
-              <div className="max-w-4xl mx-auto text-center mb-16">
-                <h2 className="text-4xl md:text-5xl font-extrabold mb-6 tracking-tight">Data Safety & Security</h2>
-                <p className="text-xl text-zinc-400">
-                  At SlateMate, protecting children's data is a foundational commitment. We have designed our platform with security, privacy, and compliance at its core.
-                </p>
+      {/* FAQ */}
+      <section className="border-t border-hairline bg-page py-20" aria-labelledby="product-faq">
+        <div className="container mx-auto max-w-3xl px-6">
+          <h2 id="product-faq" className="mb-10 text-3xl font-bold md:text-4xl">eRaksha: common questions</h2>
+          <div className="divide-y divide-hairline rounded-3xl border border-hairline bg-white">
+            {productFaqs.map((f) => (
+              <div key={f.q} className="p-6 md:p-8">
+                <h3 className="text-lg font-semibold">{f.q}</h3>
+                <p className="mt-2 leading-relaxed text-mute">{f.a}</p>
               </div>
-            </ScrollReveal>
-
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-              <ScrollReveal delay={0.1}>
-                <div className="bg-zinc-900/50 p-8 rounded-2xl border border-zinc-800 h-full hover:border-electric/50 transition-colors">
-                  <div className="text-electric font-bold text-lg mb-2">ISO/IEC 27001 & 27002</div>
-                  <h3 className="text-2xl font-semibold mb-4 text-white">Security Framework</h3>
-                  <p className="text-zinc-400 leading-relaxed">Our security architecture follows internationally recognized ISMS principles, ensuring a structured approach to managing sensitive info and industry-standard security controls.</p>
-                </div>
-              </ScrollReveal>
-
-              <ScrollReveal delay={0.2}>
-                <div className="bg-zinc-900/50 p-8 rounded-2xl border border-zinc-800 h-full hover:border-electric/50 transition-colors">
-                  <div className="text-electric font-bold text-lg mb-2">DPDP Act Compliance</div>
-                  <h3 className="text-2xl font-semibold mb-4 text-white">Privacy Law Aligned</h3>
-                  <p className="text-zinc-400 leading-relaxed">SlateMate is committed to aligning with the provisions of India's Digital Personal Data Protection (DPDP) Act, ensuring responsible collection and protection of personal data.</p>
-                </div>
-              </ScrollReveal>
-
-              <ScrollReveal delay={0.3}>
-                <div className="bg-zinc-900/50 p-8 rounded-2xl border border-zinc-800 h-full hover:border-electric/50 transition-colors">
-                  <div className="text-electric font-bold text-lg mb-2">Data Localization</div>
-                  <h3 className="text-2xl font-semibold mb-4 text-white">Residency in India</h3>
-                  <p className="text-zinc-400 leading-relaxed">All application data is stored and processed exclusively on servers located within India, ensuring compliance with local requirements and greater control over data governance.</p>
-                </div>
-              </ScrollReveal>
-
-
-              <ScrollReveal delay={0.5}>
-                <div className="bg-zinc-900/50 p-8 rounded-2xl border border-zinc-800 h-full hover:border-electric/50 transition-colors">
-                  <div className="text-emerald font-bold text-lg mb-2">Architectural Standard</div>
-                  <h3 className="text-2xl font-semibold mb-4 text-white">Privacy by Design</h3>
-                  <p className="text-zinc-400 leading-relaxed">Security and privacy are embedded into every layer, with role-based access controls, encryption mechanisms, audit capabilities, and strict authorization policies.</p>
-                </div>
-              </ScrollReveal>
-
-              <ScrollReveal delay={0.6}>
-                <div className="bg-zinc-900/50 p-8 rounded-2xl border border-zinc-800 h-full hover:border-electric/50 transition-colors">
-                  <div className="text-emerald font-bold text-lg mb-2">Technology & Humanity</div>
-                  <h3 className="text-2xl font-semibold mb-4 text-white">Human-Centric Security</h3>
-                  <p className="text-zinc-400 leading-relaxed">Technology supports decision-making, while schools, parents, and authorized stakeholders remain in control of critical actions involving children and their data.</p>
-                </div>
-              </ScrollReveal>
-            </div>
-
-            <ScrollReveal delay={0.7}>
-              <div className="mt-16 text-center max-w-3xl mx-auto border-t border-zinc-800 pt-10">
-                <p className="text-2xl font-serif italic text-white">
-                  "Our commitment is simple: Protect every child's data with the same care and responsibility as we protect their future."
-                </p>
-              </div>
-            </ScrollReveal>
+            ))}
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* FAQ – question-style headings with answer-first copy (quoted by AI search) */}
-        <section className="py-20 bg-muted/30" aria-labelledby="product-faq">
-          <div className="container mx-auto px-6">
-            <div className="max-w-3xl mx-auto">
-              <h2 id="product-faq" className="text-3xl font-bold mb-10 text-center">eRaksha: Common Questions</h2>
-              <div className="space-y-6">
-                {productFaqs.map((f) => (
-                  <div key={f.q} className="bg-card rounded-xl p-6 border border-border/40">
-                    <h3 className="text-lg font-semibold mb-2">{f.q}</h3>
-                    <p className="text-foreground/80 leading-relaxed">{f.a}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
+      {/* CTA */}
+      <section className="relative overflow-hidden bg-ink py-24 text-white">
+        <Contour className="pointer-events-none absolute inset-0 h-full w-full" color="#EE8A2A" opacity={0.25} valley={0.45} />
+        <div className="container relative mx-auto px-6 text-center">
+          <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">Be first when eRaksha lands on Google Play.</h2>
+          <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
+            <WaitlistModal>
+              <Button size="lg" className="h-14 bg-white px-8 text-base text-ink hover:bg-periwinkle hover:text-white">Join the waitlist <ArrowRight className="ml-2 h-5 w-5" /></Button>
+            </WaitlistModal>
+            <Button asChild variant="outline" size="lg" className="h-14 border-white/40 px-7 text-base text-white hover:bg-white hover:text-ink">
+              <Link href="https://wa.me/919025867204?text=Hi,%20I%27d%20like%20to%20schedule%20a%20demo%20for%20eRaksha" target="_blank" rel="noopener noreferrer">Book a demo</Link>
+            </Button>
           </div>
-        </section>
-
-        {/* CTA Section */}
-        <section className="py-20">
-          <div className="container mx-auto px-6">
-            <div className="max-w-3xl mx-auto text-center">
-              <ScrollReveal>
-                <h2 className="text-3xl font-bold mb-6">
-                  Ready to Get Started?
-                </h2>
-                <p className="text-lg text-foreground/80 mb-8">
-                  Join families who trust eRaksha to keep their children safe online
-                </p>
-                <div className="flex flex-col sm:flex-row justify-center gap-4">
-                  <WaitlistModal>
-                    <Button variant="glow" size="lg" className="cursor-pointer">
-                      Join Waitlist
-                    </Button>
-                  </WaitlistModal>
-                  <Button variant="outline" size="lg" asChild>
-                    <Link href="https://wa.me/919025867204?text=Hi,%20I%27d%20like%20to%20schedule%20a%20demo%20for%20eRaksha" target="_blank" rel="noopener noreferrer">Schedule Demo</Link>
-                  </Button>
-                </div>
-              </ScrollReveal>
-            </div>
-          </div>
-        </section>
-      </div>
+        </div>
+      </section>
     </>
   )
 }

@@ -4,9 +4,9 @@ import { PricingPageContent } from "./_components/pricing-page-content"
 import { Breadcrumbs } from "@/components/seo/json-ld"
 
 export const metadata: Metadata = {
-  title: "eRaksha Pricing – Free & Premium at ₹349/month",
+  title: "eRaksha Pricing – Free, Premium ₹349/month, Schools ₹1,499/year",
   description:
-    "eRaksha pricing for Indian families: Free forever, or Premium at ₹349/month per child with advanced DNS protection, AI companion and parent dashboard.",
+    "eRaksha pricing: Free forever, Premium at ₹349/month per child, and a school plan at ₹1,499 per child per year. No ads, no data selling.",
   keywords: [
     "eRaksha pricing",
     "child safety pricing India",

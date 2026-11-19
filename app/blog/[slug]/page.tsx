@@ -60,7 +60,7 @@ const mdxComponents = {
   p: (props: React.ComponentProps<"p">) => <p className="text-foreground/80 leading-relaxed mb-4" {...props} />,
   ul: (props: React.ComponentProps<"ul">) => <ul className="list-disc pl-6 mb-4 space-y-2 text-foreground/80" {...props} />,
   ol: (props: React.ComponentProps<"ol">) => <ol className="list-decimal pl-6 mb-4 space-y-2 text-foreground/80" {...props} />,
-  a: (props: React.ComponentProps<"a">) => <a className="text-blue-primary underline" {...props} />,
+  a: (props: React.ComponentProps<"a">) => <a className="font-medium text-signal underline underline-offset-4" {...props} />,
   blockquote: (props: React.ComponentProps<"blockquote">) => (
     <blockquote className="border-l-4 border-electric pl-4 italic text-foreground/70 my-6" {...props} />
   ),
@@ -113,13 +113,13 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         <div className="container mx-auto px-6">
           <div className="max-w-3xl mx-auto">
             <nav aria-label="Breadcrumb" className="mb-6">
-              <Link href="/blog" className="inline-flex items-center gap-2 text-blue-primary hover:underline">
+              <Link href="/blog" className="inline-flex items-center gap-2 text-signal hover:underline">
                 <ArrowLeft className="h-4 w-4" />
                 Back to Blog
               </Link>
             </nav>
 
-            <span className="inline-block mb-4 px-3 py-1 bg-blue-primary/10 text-blue-primary text-sm font-semibold rounded-full">
+            <span className="inline-block mb-4 px-3 py-1 bg-blue-primary/10 text-signal text-sm font-semibold rounded-full">
               {post.category}
             </span>
 
@@ -194,14 +194,14 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             <div className="mt-12 p-8 bg-gradient-to-br from-blueLight/10 to-orangeLight/10 rounded-xl border border-border/30">
               <h2 className="text-xl font-bold mb-4">Learn more</h2>
               <div className="flex flex-wrap gap-4">
-                <Link href="/product" className="text-blue-primary hover:underline font-medium">→ Explore eRaksha</Link>
-                <Link href="/pricing" className="text-blue-primary hover:underline font-medium">→ See pricing</Link>
-                <Link href="/about" className="text-blue-primary hover:underline font-medium">→ About SlateMate</Link>
+                <Link href="/product" className="text-signal hover:underline font-medium">→ Explore eRaksha</Link>
+                <Link href="/pricing" className="text-signal hover:underline font-medium">→ See pricing</Link>
+                <Link href="/about" className="text-signal hover:underline font-medium">→ About SlateMate</Link>
                 <Link
                   href="https://chat.whatsapp.com/GPwdAcFrLhzFN69qIvPgV0?mode=wwt"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-blue-primary hover:underline font-medium"
+                  className="text-signal hover:underline font-medium"
                 >
                   → Join our WhatsApp community
                 </Link>

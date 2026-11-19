@@ -132,7 +132,7 @@ export default function Careers() {
         <ul className="space-y-1">
           {responsibilities.map((item, idx) => (
             <li key={idx} className="flex items-start text-foreground/70">
-              <span className="text-blue-primary mr-2">•</span>
+              <span className="text-signal mr-2">•</span>
               <span>{item}</span>
             </li>
           ))}
@@ -203,7 +203,7 @@ export default function Careers() {
             <div className="max-w-5xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-6">
               <ScrollReveal>
                 <div className="bg-card p-6 rounded-xl border border-border/30 hover:shadow-lg transition-all">
-                  <Target className="h-8 w-8 text-blue-primary mb-4" />
+                  <Target className="h-8 w-8 text-signal mb-4" />
                   <h3 className="font-bold text-lg mb-2">Mission with Meaning</h3>
                   <p className="text-foreground/70 text-sm">
                     Build tech that truly matters — ensuring safe digital growth for millions of children.
@@ -223,7 +223,7 @@ export default function Careers() {
 
               <ScrollReveal delay={0.2}>
                 <div className="bg-card p-6 rounded-xl border border-border/30 hover:shadow-lg transition-all">
-                  <Users className="h-8 w-8 text-blue-primary mb-4" />
+                  <Users className="h-8 w-8 text-signal mb-4" />
                   <h3 className="font-bold text-lg mb-2">Collaborative Environment</h3>
                   <p className="text-foreground/70 text-sm">
                     Join a small, driven, and multidisciplinary team that values creativity and execution.
@@ -243,7 +243,7 @@ export default function Careers() {
 
               <ScrollReveal delay={0.4}>
                 <div className="bg-card p-6 rounded-xl border border-border/30 hover:shadow-lg transition-all">
-                  <TrendingUp className="h-8 w-8 text-blue-primary mb-4" />
+                  <TrendingUp className="h-8 w-8 text-signal mb-4" />
                   <h3 className="font-bold text-lg mb-2">Growth & Ownership</h3>
                   <p className="text-foreground/70 text-sm">
                     Learn fast, lead faster. Every team member shapes core product decisions.
@@ -276,7 +276,7 @@ export default function Careers() {
             <div className="max-w-5xl mx-auto space-y-8">
               <ScrollReveal>
                 <JobCard
-                  icon={<Code className="h-6 w-6 text-blue-primary" />}
+                  icon={<Code className="h-6 w-6 text-signal" />}
                   title="AI/ML Engineer"
                   type="Full-time • Remote"
                   description="Help us design and optimize AI models for personalized learning, emotional analysis, and child-safety systems. You'll work closely with our data and research teams to build scalable ML pipelines and improve model precision in real-world educational settings."
@@ -306,7 +306,7 @@ export default function Careers() {
 
               <ScrollReveal>
                 <JobCard
-                  icon={<BookOpen className="h-6 w-6 text-blue-primary" />}
+                  icon={<BookOpen className="h-6 w-6 text-signal" />}
                   title="Content Developer (Education & AI)"
                   type="Full-time • Remote"
                   description="Create engaging, age-appropriate educational content and interactive learning experiences. You'll combine curriculum design with AI storytelling to make learning safe, smart, and fun."
@@ -336,7 +336,7 @@ export default function Careers() {
 
               <ScrollReveal>
                 <JobCard
-                  icon={<Megaphone className="h-6 w-6 text-blue-primary" />}
+                  icon={<Megaphone className="h-6 w-6 text-signal" />}
                   title="Marketing & Growth Associate"
                   type="Full-time • Remote"
                   description="You'll help us tell SlateMate's story — from digital safety to emotional intelligence — to parents, schools, and communities across India."
@@ -358,14 +358,14 @@ export default function Careers() {
             <div className="max-w-3xl mx-auto">
               <ScrollReveal>
                 <div className="bg-gradient-to-br from-blueLight/15 via-background to-orangeLight/15 p-10 rounded-xl border border-border/30 shadow-lg text-center">
-                  <Mail className="h-12 w-12 text-blue-primary mx-auto mb-6" />
+                  <Mail className="h-12 w-12 text-signal mx-auto mb-6" />
                   <h2 className="text-3xl font-bold mb-4">📨 How to Apply</h2>
                   <p className="text-foreground/80 leading-relaxed mb-4">
                     Send your resume and a short note (why SlateMate?) to
                   </p>
                   <a 
                     href="mailto:careers@slatemate.in" 
-                    className="text-2xl font-bold text-blue-primary hover:underline inline-block mb-6"
+                    className="text-2xl font-bold text-signal hover:underline inline-block mb-6"
                   >
                     📩 careers@slatemate.in
                   </a>

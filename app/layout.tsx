@@ -1,21 +1,20 @@
 import { Suspense } from "react"
 import type { Metadata, Viewport } from "next"
-import { Poppins } from "next/font/google"
+import "@fontsource/poppins/400.css"
+import "@fontsource/poppins/500.css"
+import "@fontsource/poppins/600.css"
+import "@fontsource/poppins/700.css"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Navbar } from "@/components/navigation/navbar"
+import { SmoothScroll } from "@/components/motion/smooth-scroll"
+import { AutoReveal } from "@/components/motion/auto-reveal"
 import { Footer } from "@/components/navigation/footer"
 import { Analytics } from "@/components/analytics"
 import { Toaster } from "@/components/ui/toaster"
 import { FloatingChatLoader } from "@/components/chatbot/floating-chat-loader"
 import { MobileCtaBar } from "@/components/navigation/mobile-cta-bar"
 import { ORG_ID, SITE_URL, jsonLd, organizationSchema } from "@/lib/seo"
-
-const poppins = Poppins({
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
-  variable: "--font-poppins",
-})
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -29,7 +28,7 @@ export const metadata: Metadata = {
     template: "%s | SlateMate",
   },
   description:
-    "eRaksha by SlateMate – AI-powered child digital safety platform. DNS protection, intelligent AI companion, emotional support, and positive habit building. Privacy-first, IITMIC incubated startup from Chennai.",
+    "eRaksha by SlateMate – two apps, one family. eRaksha Parents shows protection status, app rules and weekly patterns; eRaksha Kids explains every block and never spies. IITMIC incubated, Chennai.",
   metadataBase: new URL("https://www.slatemate.in"),
   keywords: [
     "eRaksha",
@@ -127,7 +126,7 @@ export default function RootLayout({
       </head>
 
       <body
-        className={`${poppins.variable} font-sans bg-background text-foreground antialiased`}
+        className="font-sans bg-background text-foreground antialiased"
       >
         <ThemeProvider
           attribute="class"
@@ -138,6 +137,8 @@ export default function RootLayout({
           <div className="relative flex min-h-screen flex-col">
             <Navbar />
             <main className="flex-1">{children}</main>
+            <SmoothScroll />
+            <AutoReveal />
             <Footer />
           </div>
           <Suspense fallback={null}>

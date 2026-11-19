@@ -6,7 +6,7 @@ import { Breadcrumbs } from "@/components/seo/json-ld"
 export const metadata: Metadata = {
   title: "FAQ – eRaksha Child Safety Questions & Answers",
   description:
-    "Answers about eRaksha: how the AI companion and DNS protection work, privacy, setup, pricing (Free or ₹349/month per child) and the 14 Nov 2026 launch.",
+    "Answers about eRaksha: how the AI companion and DNS protection work, privacy, setup, pricing (Free, ₹349/month per child, or ₹1,499 per child per year for schools) and the launch on Google Play.",
   keywords: [
     "eRaksha FAQ",
     "child safety app questions",
@@ -110,7 +110,7 @@ export default function FAQ() {
               <ScrollReveal>
                 <div className="flex justify-center mb-6">
                   <div className="p-4 bg-blue-primary/10 rounded-full">
-                    <HelpCircle className="h-12 w-12 text-blue-primary" />
+                    <HelpCircle className="h-12 w-12 text-signal" />
                   </div>
                 </div>
                 <h1 className="text-4xl md:text-5xl font-bold mb-4">Frequently Asked Questions</h1>
@@ -135,7 +135,7 @@ export default function FAQ() {
           <ScrollReveal>
             <section className="mb-12">
               <div className="flex items-center gap-3 mb-6">
-                <Shield className="h-7 w-7 text-blue-primary" />
+                <Shield className="h-7 w-7 text-signal" />
                 <h2 className="text-3xl font-bold">About eRaksha</h2>
               </div>
               
@@ -196,7 +196,7 @@ export default function FAQ() {
           <ScrollReveal>
             <section className="mb-12 bg-gradient-to-br from-blueLight/10 to-orangeLight/10 p-8 rounded-xl border border-border/30">
               <div className="flex items-center gap-3 mb-6">
-                <Lock className="h-7 w-7 text-blue-primary" />
+                <Lock className="h-7 w-7 text-signal" />
                 <h2 className="text-3xl font-bold">Safety & Technology</h2>
               </div>
               
@@ -215,7 +215,7 @@ export default function FAQ() {
                 answer={
                   <>
                     <p className="mb-2">All collected data is encrypted, stored securely, and used only to provide core safety and learning features.</p>
-                    <p>We comply with India's Digital Personal Data Protection Act (2023) and international child-safety norms (COPPA, GDPR-K). See our full <a href="/privacy" className="text-blue-primary hover:underline font-medium">Privacy Policy</a>.</p>
+                    <p>We comply with India's Digital Personal Data Protection Act (2023) and international child-safety norms (COPPA, GDPR-K). See our full <a href="/privacy" className="text-signal hover:underline font-medium">Privacy Policy</a>.</p>
                   </>
                 }
               />
@@ -249,7 +249,7 @@ export default function FAQ() {
                 question="13. Do you offer refunds?"
                 answer={
                   <>
-                    Refunds follow <a href="https://support.google.com/googleplay/answer/2479637" target="_blank" rel="noopener noreferrer" className="text-blue-primary hover:underline">Google Play's official refund policy</a>. You can also contact <a href="mailto:support@slatemate.in" className="text-blue-primary hover:underline">support@slatemate.in</a> for billing issues.
+                    Refunds follow <a href="https://support.google.com/googleplay/answer/2479637" target="_blank" rel="noopener noreferrer" className="text-signal hover:underline">Google Play's official refund policy</a>. You can also contact <a href="mailto:support@slatemate.in" className="text-signal hover:underline">support@slatemate.in</a> for billing issues.
                   </>
                 }
               />
@@ -260,7 +260,7 @@ export default function FAQ() {
           <ScrollReveal>
             <section className="mb-12">
               <div className="flex items-center gap-3 mb-6">
-                <Settings className="h-7 w-7 text-blue-primary" />
+                <Settings className="h-7 w-7 text-signal" />
                 <h2 className="text-3xl font-bold">Parental Controls & Features</h2>
               </div>
               
@@ -308,7 +308,7 @@ export default function FAQ() {
                 question="18. Can I delete my or my child's data?"
                 answer={
                   <>
-                    Yes. You may request deletion anytime by emailing <a href="mailto:support@slatemate.in" className="text-blue-primary hover:underline">support@slatemate.in</a> from your registered parent account. Your data will be erased securely within a reasonable period, except where retention is legally required.
+                    Yes. You may request deletion anytime by emailing <a href="mailto:support@slatemate.in" className="text-signal hover:underline">support@slatemate.in</a> from your registered parent account. Your data will be erased securely within a reasonable period, except where retention is legally required.
                   </>
                 }
               />
@@ -319,7 +319,7 @@ export default function FAQ() {
           <ScrollReveal>
             <section className="mb-12">
               <div className="flex items-center gap-3 mb-6">
-                <School className="h-7 w-7 text-blue-primary" />
+                <School className="h-7 w-7 text-signal" />
                 <h2 className="text-3xl font-bold">Schools & Collaborations</h2>
               </div>
               
@@ -327,7 +327,7 @@ export default function FAQ() {
                 question="19. Can schools use eRaksha?"
                 answer={
                   <>
-                    Yes. eRaksha can integrate with school networks to provide safe digital environments for students. Schools can contact us for pilot programs or partnerships at <a href="mailto:partners@slatemate.in" className="text-blue-primary hover:underline">partners@slatemate.in</a>.
+                    Yes. eRaksha can integrate with school networks to provide safe digital environments for students. Schools can contact us for pilot programs or partnerships at <a href="mailto:partners@slatemate.in" className="text-signal hover:underline">partners@slatemate.in</a>.
                   </>
                 }
               />
@@ -351,7 +351,7 @@ export default function FAQ() {
                 question="21. The app isn't connecting between parent and child devices. What should I do?"
                 answer={
                   <>
-                    Ensure both apps are updated, and both devices have an active internet connection. If the problem persists, open the Parent App → Help & Support → Reconnect Device, or email <a href="mailto:support@slatemate.in" className="text-blue-primary hover:underline">support@slatemate.in</a>.
+                    Ensure both apps are updated, and both devices have an active internet connection. If the problem persists, open the Parent App → Help & Support → Reconnect Device, or email <a href="mailto:support@slatemate.in" className="text-signal hover:underline">support@slatemate.in</a>.
                   </>
                 }
               />
@@ -360,7 +360,7 @@ export default function FAQ() {
                 question="22. How do I report bugs or suggest improvements?"
                 answer={
                   <>
-                    You can report directly inside the app under "Feedback" or email <a href="mailto:feedback@slatemate.in" className="text-blue-primary hover:underline">feedback@slatemate.in</a>.
+                    You can report directly inside the app under "Feedback" or email <a href="mailto:feedback@slatemate.in" className="text-signal hover:underline">feedback@slatemate.in</a>.
                   </>
                 }
               />
@@ -376,7 +376,7 @@ export default function FAQ() {
           <ScrollReveal>
             <section className="mb-12">
               <div className="flex items-center gap-3 mb-6">
-                <Building2 className="h-7 w-7 text-blue-primary" />
+                <Building2 className="h-7 w-7 text-signal" />
                 <h2 className="text-3xl font-bold">Company & Compliance</h2>
               </div>
               
@@ -394,9 +394,9 @@ export default function FAQ() {
                 question="26. How can I contact your team?"
                 answer={
                   <>
-                    <p className="mb-1">📧 <a href="mailto:support@slatemate.in" className="text-blue-primary hover:underline">support@slatemate.in</a></p>
-                    <p className="mb-1">🌐 <a href="https://www.slatemate.in" target="_blank" rel="noopener noreferrer" className="text-blue-primary hover:underline">www.slatemate.in</a></p>
-                    <p>For collaborations or media inquiries, reach <a href="mailto:team@slatemate.in" className="text-blue-primary hover:underline">team@slatemate.in</a>.</p>
+                    <p className="mb-1">📧 <a href="mailto:support@slatemate.in" className="text-signal hover:underline">support@slatemate.in</a></p>
+                    <p className="mb-1">🌐 <a href="https://www.slatemate.in" target="_blank" rel="noopener noreferrer" className="text-signal hover:underline">www.slatemate.in</a></p>
+                    <p>For collaborations or media inquiries, reach <a href="mailto:team@slatemate.in" className="text-signal hover:underline">team@slatemate.in</a>.</p>
                   </>
                 }
               />
@@ -427,11 +427,11 @@ export default function FAQ() {
           <ScrollReveal>
             <section className="bg-gradient-to-br from-orangeLight/15 via-background to-blueLight/15 p-10 rounded-xl border border-border/30 shadow-lg text-center">
               <div className="flex justify-center mb-4">
-                <Sparkles className="h-10 w-10 text-blue-primary" />
+                <Sparkles className="h-10 w-10 text-signal" />
               </div>
               <h2 className="text-2xl font-bold mb-4">Still Have Questions?</h2>
               <p className="text-foreground/80 leading-relaxed mb-6 max-w-2xl mx-auto">
-                If you didn't find what you were looking for, please reach us anytime at <a href="mailto:support@slatemate.in" className="text-blue-primary hover:underline font-medium">support@slatemate.in</a>.
+                If you didn't find what you were looking for, please reach us anytime at <a href="mailto:support@slatemate.in" className="text-signal hover:underline font-medium">support@slatemate.in</a>.
               </p>
               <p className="text-foreground/70">
                 We love hearing from parents, educators, and innovators who believe in safe digital growth for children.

@@ -66,7 +66,7 @@ export function WaitlistModal({ children }: { children: React.ReactNode }) {
         <DialogHeader>
           <DialogTitle className="text-2xl text-center">Join the Waitlist</DialogTitle>
           <DialogDescription className="text-center">
-            Be the first to know when eRaksha launches in your city.
+            eRaksha is coming to Google Play very soon. Waitlist families get it first, with a note from the founders.
           </DialogDescription>
         </DialogHeader>
 
@@ -77,7 +77,7 @@ export function WaitlistModal({ children }: { children: React.ReactNode }) {
             </div>
             <h3 className="text-xl font-semibold">You&apos;re on the list!</h3>
             <p className="text-center text-muted-foreground text-sm max-w-[280px]">
-              We&apos;ll reach out to you as soon as we&apos;re ready for you.
+              We&apos;ll message you the moment eRaksha is live on Google Play.
             </p>
             <div className="pt-4 w-full">
               <Button asChild className="w-full bg-[#25D366] hover:bg-[#128C7E] text-white">
@@ -111,7 +111,7 @@ export function WaitlistModal({ children }: { children: React.ReactNode }) {
             )}
             
             <div className="pt-4">
-              <Button type="submit" className="w-full bg-gradient-to-r from-bluePrimary to-electric hover:opacity-90 text-white shadow-md border-0" disabled={isLoading}>
+              <Button type="submit" className="w-full bg-ink hover:bg-signal text-white border-0" disabled={isLoading}>
                 {isLoading ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />

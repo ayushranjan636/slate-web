@@ -3,10 +3,10 @@
 > eRaksha is an AI-powered child digital safety platform built by SlateMate Private Limited, an IIT Madras Incubation Cell (IITMIC) incubated, DPIIT-recognised startup headquartered at IIT Madras Research Park, Chennai, India.
 
 ## Key facts
-- Product: eRaksha — DNS protection layer + AI child companion + parent dashboard
+- Product: eRaksha — two Android apps: eRaksha Parents and eRaksha Kids. Web filter, app rules, Shorts & Reels blocking, uninstall lock, location & SOS, kind block screens, quests, and Ted (a chat buddy whose chats stay private)
 - Company: SLATEMATE PRIVATE LIMITED, founded 2023, Chennai, Tamil Nadu, India
-- Official launch: 14 November 2026
-- Pricing: Free plan (free forever) and Premium plan at ₹349 per month per child
+- Launch: coming to Google Play very soon (planned 14 November 2026; finishing Google Play review)
+- Pricing: Free plan (free forever), Premium at ₹349 per month per child, Schools at ₹1,499 per enrolled child per year
 - Privacy: no ads, no data selling; designed for India's DPDP Act 2023
 - Audience: parents of children aged 10–16, schools and NGOs in India
 - Contact: info@slatemate.in, +91 90258 67204 (WhatsApp available)
@@ -28,7 +28,7 @@
 - [Home](https://www.slatemate.in/): Overview of eRaksha and the problem it solves
 - [Product](https://www.slatemate.in/product): How eRaksha works
 - [Features](https://www.slatemate.in/features): DNS protection, AI companion, dashboards
-- [Pricing](https://www.slatemate.in/pricing): Free and Premium (₹349/month per child)
+- [Pricing](https://www.slatemate.in/pricing): Free, Premium (₹349/month per child) and Schools (₹1,499 per child per year)
 - [FAQ](https://www.slatemate.in/faq): Common questions from parents
 - [About](https://www.slatemate.in/about): Team, mission, IIT Madras incubation
 - [Resources](https://www.slatemate.in/resources): Digital safety frameworks (4 C's, 5 P's, 4 R's)

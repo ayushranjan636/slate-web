@@ -10,16 +10,17 @@ const staticPages: Array<{
   changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"]
   priority: number
 }> = [
-  { path: "", lastModified: "2026-09-24", changeFrequency: "weekly", priority: 1.0 },
-  { path: "/product", lastModified: "2026-09-24", changeFrequency: "weekly", priority: 0.9 },
+  { path: "", lastModified: "2026-11-19", changeFrequency: "weekly", priority: 1.0 },
+  { path: "/product", lastModified: "2026-11-19", changeFrequency: "weekly", priority: 0.9 },
   { path: "/features", lastModified: "2026-09-24", changeFrequency: "weekly", priority: 0.9 },
-  { path: "/pricing", lastModified: "2026-09-24", changeFrequency: "weekly", priority: 0.9 },
+  { path: "/pricing", lastModified: "2026-11-19", changeFrequency: "weekly", priority: 0.9 },
+  { path: "/schools", lastModified: "2026-11-19", changeFrequency: "monthly", priority: 0.9 },
   { path: "/about", lastModified: "2026-09-24", changeFrequency: "monthly", priority: 0.8 },
-  { path: "/blog", lastModified: "2026-09-24", changeFrequency: "weekly", priority: 0.8 },
+  { path: "/blog", lastModified: "2026-11-19", changeFrequency: "weekly", priority: 0.8 },
   { path: "/faq", lastModified: "2026-09-24", changeFrequency: "monthly", priority: 0.7 },
-  { path: "/resources", lastModified: "2026-09-24", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/resources", lastModified: "2026-11-19", changeFrequency: "monthly", priority: 0.7 },
   { path: "/careers", lastModified: "2026-09-24", changeFrequency: "monthly", priority: 0.6 },
-  { path: "/privacy", lastModified: "2026-09-24", changeFrequency: "yearly", priority: 0.3 },
+  { path: "/privacy", lastModified: "2026-11-19", changeFrequency: "yearly", priority: 0.3 },
   { path: "/terms", lastModified: "2026-09-24", changeFrequency: "yearly", priority: 0.3 },
   { path: "/research/parent-survey-2025", lastModified: "2026-09-24", changeFrequency: "monthly", priority: 0.8 },
   { path: "/compare/eraksha-vs-google-family-link", lastModified: "2026-09-24", changeFrequency: "monthly", priority: 0.7 },

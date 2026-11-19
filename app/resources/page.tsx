@@ -16,6 +16,22 @@ import {
   CheckCircle2
 } from "lucide-react"
 import { Breadcrumbs } from "@/components/seo/json-ld"
+import Image from "next/image"
+import { SCHOOLS_WHATSAPP } from "@/lib/site-config"
+import { ParticleMorph } from "@/components/motion/particle-morph"
+
+const helplines = [
+  { number: "1930", name: "National Cyber Crime Helpline", body: "Online fraud, harassment, sextortion or threats. You can also report at cybercrime.gov.in.", href: "tel:1930" },
+  { number: "1098", name: "CHILDLINE", body: "The national helpline for any child in difficulty or danger.", href: "tel:1098" },
+  { number: "112", name: "Emergency (ERSS)", body: "Police, fire or ambulance when someone is in immediate danger.", href: "tel:112" },
+]
+
+const guides = [
+  { href: "/blog/shorts-reels-blocking", image: "/blog/shorts-reels-blocking.jpg", tag: "How-to", title: "Block Reels and Shorts, not the whole app" },
+  { href: "/blog/what-parents-can-see", image: "/blog/what-parents-can-see.jpg", tag: "Trust", title: "What parents can and can't see" },
+  { href: "/blog/dpdp-rules-children", image: "/blog/dpdp-rules-children.jpg", tag: "Law", title: "DPDP Rules 2025: a parent's guide" },
+  { href: "/blog/economic-survey-digital-addiction", image: "/blog/economic-survey.jpg", tag: "Policy", title: "The Economic Survey on children and screens" },
+]
 
 export const metadata: Metadata = {
   title: "Digital Safety Frameworks & Resources",
@@ -218,21 +234,86 @@ export default function ResourcesPage() {
     <>
       <Breadcrumbs items={[{ name: "Resources", path: "/resources" }]} />
     <div className="min-h-screen">
-      {/* Frameworks Overview Table */}
-      <section className="relative pt-32 pb-20 px-4">
-        {/* Soft gradient background */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-20 -left-32 w-[500px] h-[500px] bg-gradient-to-br from-blueLight/30 to-bluePrimary/20 rounded-full mix-blend-multiply filter blur-3xl animate-blob"></div>
-          <div className="absolute top-40 -right-32 w-[500px] h-[500px] bg-gradient-to-br from-orangeLight/30 to-orange/20 rounded-full mix-blend-multiply filter blur-3xl animate-blob animation-delay-2000"></div>
+      {/* Resources hero */}
+      <section className="relative overflow-hidden bg-ink pt-36 pb-20 text-white md:pt-44">
+        <div className="container relative mx-auto grid max-w-6xl items-center gap-10 px-6 lg:grid-cols-[1.3fr_1fr]">
+          <div>
+            <p className="text-xs font-medium tracking-[0.2em] text-sun">RESOURCES</p>
+            <h1 className="mt-3 max-w-3xl text-5xl font-bold md:text-6xl">Help for families and schools, in plain words.</h1>
+            <p className="mt-5 max-w-2xl text-lg text-white/70">Where to get help in India right now, practical guides, and the safety frameworks schools use.</p>
+          </div>
+          <ParticleMorph
+            scenes={[{ shape: "shield" }, { shape: "together" }, { shape: "book" }]}
+            tone={0}
+            density={4.5}
+            className="h-[220px] w-full md:h-[300px]"
+            label="Dots drawing a shield, a family and a book"
+          />
         </div>
+      </section>
+
+      {/* Get help now */}
+      <section className="border-b border-hairline bg-white py-16" aria-labelledby="help-now">
+        <div className="container mx-auto max-w-6xl px-6">
+          <h2 id="help-now" className="text-3xl font-bold">Get help in India, now</h2>
+          <p className="mt-2 text-mute">If a child is in danger, call first. Then talk to us.</p>
+          <div className="mt-8 grid gap-px overflow-hidden rounded-3xl border border-hairline bg-hairline md:grid-cols-3">
+            {helplines.map((h) => (
+              <a key={h.number} href={h.href} className="group bg-white p-8 transition-colors hover:bg-page">
+                <p className="text-5xl font-bold group-hover:text-signal">{h.number}</p>
+                <p className="mt-3 font-semibold">{h.name}</p>
+                <p className="mt-1 text-mute">{h.body}</p>
+              </a>
+            ))}
+          </div>
+          <p className="mt-4 text-xs text-mute">
+            Numbers from the <a className="underline underline-offset-2" href="https://www.ncw.gov.in/other-useful-helplines/" target="_blank" rel="noopener noreferrer">National Commission for Women helpline list</a>. Report cybercrime online at{" "}
+            <a className="underline underline-offset-2" href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer">cybercrime.gov.in</a>.
+          </p>
+        </div>
+      </section>
+
+      {/* Guides */}
+      <section className="bg-page py-16" aria-labelledby="guides">
+        <div className="container mx-auto max-w-6xl px-6">
+          <div className="flex items-end justify-between gap-4">
+            <h2 id="guides" className="text-3xl font-bold">Guides from SlateMate</h2>
+            <Link href="/blog" className="text-sm font-semibold text-signal underline-offset-4 hover:underline">All posts →</Link>
+          </div>
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {guides.map((g) => (
+              <Link key={g.href} href={g.href} className="group overflow-hidden rounded-3xl border border-hairline bg-white">
+                <Image src={g.image} alt="" width={1200} height={630} sizes="(min-width: 1024px) 280px, 50vw" className="aspect-[1200/630] h-auto w-full object-cover" />
+                <div className="p-5">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-signal">{g.tag}</p>
+                  <p className="mt-2 font-semibold leading-snug group-hover:underline">{g.title}</p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* For schools */}
+      <section className="bg-cream py-16" aria-labelledby="school-kit">
+        <div className="container mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-6 md:flex-row md:items-center">
+          <div>
+            <h2 id="school-kit" className="text-3xl font-bold">Running a parent session at your school?</h2>
+            <p className="mt-2 max-w-xl text-ink/70">We&apos;ll help you run it: a talk for parents, a Cyber Club kit for teachers, and setup help for families.</p>
+          </div>
+          <a href={SCHOOLS_WHATSAPP} target="_blank" rel="noopener noreferrer" className="rounded-full bg-signal px-6 py-3 text-base font-bold text-white">
+            Plan a session with us
+          </a>
+        </div>
+      </section>
+
+      {/* Frameworks Overview Table */}
+      <section className="relative pt-20 pb-20 px-4">
+        {/* Soft gradient background */}
 
         <div className="container mx-auto max-w-6xl relative z-10">
           <div className="text-center mb-12">
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-bluePrimary via-electric to-blueLight">
-                Safety Frameworks at a Glance
-              </span>
-            </h1>
+            <h2 className="text-4xl md:text-5xl font-bold mb-4">Safety frameworks at a glance</h2>
             <p className="text-lg text-foreground/80 max-w-2xl mx-auto">
               Globally-accepted safety models that empower families, educators, and communities
             </p>
