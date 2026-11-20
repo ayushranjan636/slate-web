@@ -36,10 +36,21 @@ export const PRODUCT_VIDEO = {
   poster: "/film/eraksha-film-poster.webp",
 }
 
+/**
+ * Limited-time launch offer. `*List` is the regular price shown struck through.
+ * Annual = 12 months at the offer price, minus a further 12% (199 × 12 × 0.88 ≈ 2,101).
+ */
 export const PRICING = {
-  premiumMonthly: 349,
-  schoolPerChildYear: 1499,
+  offerLabel: "Limited-time launch offer",
+  premiumMonthlyList: 349,
+  premiumMonthly: 199,
+  annualExtraDiscountPct: 12,
+  premiumAnnual: Math.round(199 * 12 * 0.88), // 2101
+  schoolPerChildYearList: 1499,
+  schoolPerChildYear: 999,
 }
+
+export const inr = (n: number) => `₹${n.toLocaleString("en-IN")}`
 
 export const WAITLIST_COMMUNITY = "https://chat.whatsapp.com/GPwdAcFrLhzFN69qIvPgV0?mode=wwt"
 export const DEMO_WHATSAPP =

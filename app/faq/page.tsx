@@ -6,7 +6,7 @@ import { Breadcrumbs } from "@/components/seo/json-ld"
 export const metadata: Metadata = {
   title: "FAQ – eRaksha Child Safety Questions & Answers",
   description:
-    "Answers about eRaksha: how the AI companion and DNS protection work, privacy, setup, pricing (Free, ₹349/month per child, or ₹1,499 per child per year for schools) and the launch on Google Play.",
+    "Answers about eRaksha: how the AI companion and DNS protection work, privacy, setup, pricing (Free, ₹199/month per child as a limited-time offer, or ₹999 per child per year for schools) and the launch on Google Play.",
   keywords: [
     "eRaksha FAQ",
     "child safety app questions",
@@ -61,7 +61,7 @@ export default function FAQ() {
         "name": "Is eRaksha free?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. The basic version is completely free. The Premium Plan (₹349/month per child) unlocks advanced AI insights, weekly reports, emotion-based alerts, and deeper parental analytics."
+          "text": "Yes. The basic version is completely free. The Premium Plan (₹199/month per child as a limited-time offer, regularly ₹349; or ₹2,101/year with an extra 12% off) unlocks advanced AI insights, weekly reports, emotion-based alerts, and deeper parental analytics."
         }
       },
       {
@@ -237,7 +237,7 @@ export default function FAQ() {
               
               <FAQItem
                 question="11. What is included in the Premium Plan?"
-                answer="The Premium Plan (₹349/month per child) unlocks advanced AI insights, weekly reports, emotion-based alerts, and deeper parental analytics."
+                answer="The Premium Plan (₹199/month per child as a limited-time offer, regularly ₹349; or ₹2,101/year with an extra 12% off) unlocks advanced AI insights, weekly reports, emotion-based alerts, and deeper parental analytics."
               />
               
               <FAQItem

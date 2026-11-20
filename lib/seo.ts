@@ -17,7 +17,7 @@ export const BRAND = {
   phone: "+91-90258-67204",
   whatsapp: "919025867204",
   whatsappCommunity: "https://chat.whatsapp.com/GPwdAcFrLhzFN69qIvPgV0",
-  pricing: { free: 0, premiumMonthly: 349, schoolPerChildYear: 1499, currency: "INR" },
+  pricing: { free: 0, premiumMonthly: 199, premiumAnnual: 2101, schoolPerChildYear: 999, currency: "INR" },
   address: {
     streetAddress: "C/o. IITM Research Park, 1FA I Floor, Kanagam Road, TTTI Taramani",
     addressLocality: "Chennai",

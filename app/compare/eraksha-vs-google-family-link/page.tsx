@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 
 type Cell = boolean | string
 const rows: Array<{ feature: string; eraksha: Cell; familyLink: Cell }> = [
-  { feature: "Price", eraksha: "Free, or ₹349/month per child (Premium)", familyLink: "Free" },
+  { feature: "Price", eraksha: "Free, or ₹199/month per child (Premium, launch offer)", familyLink: "Free" },
   { feature: "Blocks harmful websites (DNS-level filtering)", eraksha: true, familyLink: "Chrome/SafeSearch filters only" },
   { feature: "AI companion that explains blocks to the child", eraksha: true, familyLink: false },
   { feature: "Emotional support & habit-building nudges", eraksha: true, familyLink: false },
@@ -49,7 +49,7 @@ const faqs = [
   },
   {
     q: "How much does eRaksha cost compared to Family Link?",
-    a: "Google Family Link is free. eRaksha has a Free plan that is free forever and a Premium plan at ₹349 per month per child.",
+    a: "Google Family Link is free. eRaksha has a Free plan that is free forever and a Premium plan at ₹199 per month per child (limited-time launch offer, regularly ₹349).",
   },
 ]
 
@@ -152,7 +152,7 @@ export default function ComparePage() {
 
           <div className="rounded-2xl bg-gradient-to-br from-bluePrimary via-electric to-blueLight p-10 text-center text-white">
             <h2 className="text-2xl font-bold mb-3">Be first to try eRaksha on Google Play</h2>
-            <p className="opacity-90 mb-6">Join the waitlist for early access. Free forever, or Premium at ₹349/month per child.</p>
+            <p className="opacity-90 mb-6">Join the waitlist for early access. Free forever, or Premium at ₹199/month per child (limited-time offer).</p>
             <div className="flex flex-col sm:flex-row justify-center gap-4">
               <WaitlistModal>
                 <Button size="lg" className="bg-white text-bluePrimary hover:bg-white/90">Join the waitlist</Button>

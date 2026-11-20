@@ -6,7 +6,7 @@ import { Breadcrumbs } from "@/components/seo/json-ld"
 export const metadata: Metadata = {
   title: "Terms of Service",
   description:
-    "Terms of Service for SlateMate eRaksha: your rights, responsibilities, subscriptions (Free or ₹349/month per child) and usage guidelines for the platform.",
+    "Terms of Service for SlateMate eRaksha: your rights, responsibilities, subscriptions (Free or ₹199/month per child) and usage guidelines for the platform.",
   keywords: "SlateMate terms, eRaksha terms of service, user agreement, child safety terms, service conditions, platform usage",
   openGraph: {
     title: "Terms of Service | SlateMate eRaksha",
@@ -235,7 +235,7 @@ export default function TermsOfService() {
                     </li>
                     <li className="flex items-start">
                       <span className="text-orange mr-2 mt-1">•</span>
-                      <span>Advanced features, insights, and reports are available through a paid subscription ("<strong>Premium Plan</strong>") at <strong>₹349/month per child</strong>, billed securely via Google Play Billing.</span>
+                      <span>Advanced features, insights, and reports are available through a paid subscription ("<strong>Premium Plan</strong>") at <strong>₹199/month per child</strong> (limited-time launch offer; regular price ₹349/month) or <strong>₹2,101/year per child</strong>, billed securely via Google Play Billing.</span>
                     </li>
                     <li className="flex items-start">
                       <span className="text-orange mr-2 mt-1">•</span>

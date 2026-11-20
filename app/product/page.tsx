@@ -82,7 +82,7 @@ const productFaqs = [
   },
   {
     q: "How much does eRaksha cost?",
-    a: `eRaksha has a Free plan that is free forever and a Premium plan at ₹${PRICING.premiumMonthly} per month per child. Schools can roll it out to every enrolled child at ₹${PRICING.schoolPerChildYear.toLocaleString("en-IN")} per child per year.`,
+    a: `eRaksha has a Free plan that is free forever and a Premium plan at ₹${PRICING.premiumMonthly} per month per child (limited-time offer, regularly ₹${PRICING.premiumMonthlyList}), or ₹${PRICING.premiumAnnual.toLocaleString("en-IN")} a year with an extra ${PRICING.annualExtraDiscountPct}% off. Schools can roll it out to every enrolled child at ₹${PRICING.schoolPerChildYear.toLocaleString("en-IN")} per child per year.`,
   },
   {
     q: "When can I download eRaksha?",
@@ -119,6 +119,15 @@ const structuredData = {
           availability: "https://schema.org/PreOrder",
           url: `${SITE_URL}/pricing`,
           priceSpecification: { "@type": "UnitPriceSpecification", price: String(PRICING.premiumMonthly), priceCurrency: "INR", unitText: "per month per child", billingDuration: "P1M" },
+        },
+        {
+          "@type": "Offer",
+          name: "Premium Plan (Annual)",
+          price: String(PRICING.premiumAnnual),
+          priceCurrency: "INR",
+          availability: "https://schema.org/PreOrder",
+          url: `${SITE_URL}/pricing`,
+          priceSpecification: { "@type": "UnitPriceSpecification", price: String(PRICING.premiumAnnual), priceCurrency: "INR", unitText: "per year per child", billingDuration: "P1Y" },
         },
       ],
       featureList: [

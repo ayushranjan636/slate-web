@@ -4,9 +4,9 @@ import { PricingPageContent } from "./_components/pricing-page-content"
 import { Breadcrumbs } from "@/components/seo/json-ld"
 
 export const metadata: Metadata = {
-  title: "eRaksha Pricing – Free, Premium ₹349/month, Schools ₹1,499/year",
+  title: "eRaksha Pricing – Free, Premium ₹199/month (launch offer), Schools ₹999/year",
   description:
-    "eRaksha pricing: Free forever, Premium at ₹349/month per child, and a school plan at ₹1,499 per child per year. No ads, no data selling.",
+    "eRaksha pricing: Free forever, Premium at ₹199/month per child (limited-time offer, regularly ₹349) or ₹2,101/year with an extra 12% off, and a school plan at ₹999 per child per year (regularly ₹1,499). No ads, no data selling.",
   keywords: [
     "eRaksha pricing",
     "child safety pricing India",
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "eRaksha Pricing | Affordable Family Digital Safety",
     description:
-      "Free forever, or Premium at ₹349/month per child. Transparent pricing for child digital protection.",
+      "Free forever, or Premium at ₹199/month per child (limited-time offer). Transparent pricing for child digital protection.",
     url: "https://www.slatemate.in/pricing",
     siteName: "SlateMate eRaksha",
     images: [
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "eRaksha Pricing | Family Digital Safety Plans",
     description:
-      "Free forever, or Premium at ₹349/month per child. Transparent pricing for child online safety.",
+      "Free forever, or Premium at ₹199/month per child (limited-time offer). Transparent pricing for child online safety.",
     images: ["https://www.slatemate.in/og-image.jpg"],
     site: "@slatemate_",
     creator: "@slatemate_",

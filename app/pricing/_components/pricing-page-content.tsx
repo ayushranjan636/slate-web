@@ -3,14 +3,19 @@
 import { ArrowRight, Check, School } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { WaitlistModal } from "@/components/modals/waitlist-modal"
-import { PRICING, SCHOOLS_WHATSAPP } from "@/lib/site-config"
+import { PRICING, SCHOOLS_WHATSAPP, inr } from "@/lib/site-config"
 import { ParticleMorph } from "@/components/motion/particle-morph"
+import { PriceCut } from "@/components/motion/price-cut"
 
 type Plan = {
   id: string
   name: string
   price: string
+  listPrice?: string
+  /** Numeric prices for the animated cut (offer plans only). */
+  cut?: { from: number; to: number }
   period: string
+  note?: string
   description: string
   features: string[]
   tone: "plain" | "featured" | "school"
@@ -35,8 +40,11 @@ const plans: Plan[] = [
   {
     id: "premium",
     name: "Premium",
-    price: `₹${PRICING.premiumMonthly}`,
+    price: inr(PRICING.premiumMonthly),
+    listPrice: inr(PRICING.premiumMonthlyList),
+    cut: { from: PRICING.premiumMonthlyList, to: PRICING.premiumMonthly },
     period: "per month, per child",
+    note: `Or ${inr(PRICING.premiumAnnual)} a year — an extra ${PRICING.annualExtraDiscountPct}% off with annual billing.`,
     description: "Everything eRaksha does, for one child.",
     features: [
       "Everything in Free",
@@ -53,15 +61,16 @@ const plans: Plan[] = [
   {
     id: "schools",
     name: "Schools",
-    price: `₹${PRICING.schoolPerChildYear.toLocaleString("en-IN")}`,
+    price: inr(PRICING.schoolPerChildYear),
+    listPrice: inr(PRICING.schoolPerChildYearList),
+    cut: { from: PRICING.schoolPerChildYearList, to: PRICING.schoolPerChildYear },
     period: "per child, per year",
-    description: "Premium for every enrolled child. About ₹4 a day.",
+    description: "eRaksha for your whole school.",
     features: [
       "eRaksha Premium for every enrolled child",
       "Parent onboarding sessions, run with the school",
       "Cyber Club kit for teachers",
       "School-level reports, never children's chats",
-      "A 500-child school is ₹7.5 lakh a year",
     ],
     tone: "school",
   },
@@ -70,7 +79,11 @@ const plans: Plan[] = [
 const faqs = [
   {
     question: "How much does eRaksha cost?",
-    answer: `Free forever for the essentials. Premium is ₹${PRICING.premiumMonthly} per month per child. Schools pay ₹${PRICING.schoolPerChildYear.toLocaleString("en-IN")} per enrolled child per year, and every family in the school gets Premium.`,
+    answer: `Free forever for the essentials. Premium is ${inr(PRICING.premiumMonthly)} per month per child (regularly ${inr(PRICING.premiumMonthlyList)}) for a limited time, or ${inr(PRICING.premiumAnnual)} a year with an extra ${PRICING.annualExtraDiscountPct}% off. Schools pay ${inr(PRICING.schoolPerChildYear)} per enrolled child per year (regularly ${inr(PRICING.schoolPerChildYearList)}), and every family in the school gets Premium.`,
+  },
+  {
+    question: "How long does the offer last?",
+    answer: "The launch offer is for a limited time only. Prices will return to the regular rates when it ends.",
   },
   {
     question: "When can I start?",
@@ -139,10 +152,22 @@ export function PricingPageContent() {
                   )}
                   <h2 className={`text-xl font-bold ${school ? "text-2xl" : ""}`}>{plan.name}</h2>
                   <p className="mt-1 text-mute">{plan.description}</p>
-                  <p className="mt-6 flex items-baseline gap-2">
-                    <span className="text-5xl font-bold">{plan.price}</span>
-                    <span className="text-mute">{plan.period}</span>
-                  </p>
+                  {plan.listPrice && (
+                    <span className="mt-5 inline-flex w-fit rounded-full bg-sun px-3 py-0.5 text-xs font-bold text-ink">
+                      {PRICING.offerLabel}
+                    </span>
+                  )}
+                  <div className={plan.listPrice ? "mt-3" : "mt-6"}>
+                    {plan.cut ? (
+                      <PriceCut from={plan.cut.from} to={plan.cut.to} period={plan.period} />
+                    ) : (
+                      <p className="flex flex-wrap items-baseline gap-2">
+                        <span className="text-5xl font-bold">{plan.price}</span>
+                        <span className="text-mute">{plan.period}</span>
+                      </p>
+                    )}
+                  </div>
+                  {plan.note && <p className="mt-2 text-sm font-medium text-safe">{plan.note}</p>}
                   <ul className="mt-8 space-y-3">
                     {plan.features.map((f) => (
                       <li key={f} className="flex gap-3">

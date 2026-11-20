@@ -6,11 +6,12 @@ import { Breadcrumbs, JsonLd } from "@/components/seo/json-ld"
 import { PRICING, SCHOOLS_WHATSAPP } from "@/lib/site-config"
 import { SITE_URL } from "@/lib/seo"
 import { ParticleMorph } from "@/components/motion/particle-morph"
+import { PriceCut } from "@/components/motion/price-cut"
 
 export const metadata: Metadata = {
   title: "eRaksha for Schools – Protect Every Student | SlateMate",
   description:
-    "eRaksha for Schools: eRaksha Premium for every enrolled child, parent sessions run with your school, a Cyber Club kit for teachers and a privacy-safe school summary. ₹1,499 per child per year.",
+    "eRaksha for Schools: eRaksha Premium for every enrolled child, parent sessions run with your school, a Cyber Club kit for teachers and a privacy-safe school summary. ₹999 per child per year (launch offer, regularly ₹1,499).",
   alternates: { canonical: "/schools" },
   openGraph: {
     title: "eRaksha for Schools",
@@ -86,7 +87,7 @@ const faqs = [
   },
   {
     q: "How is it priced?",
-    a: `₹${PRICING.schoolPerChildYear.toLocaleString("en-IN")} per enrolled child per year, about ₹4 a day. Families in the programme don't pay anything. Talk to us about pilot terms.`,
+    a: `₹${PRICING.schoolPerChildYear.toLocaleString("en-IN")} per enrolled child per year (regularly ₹${PRICING.schoolPerChildYearList.toLocaleString("en-IN")}) as a limited-time launch offer. Families in the programme don't pay anything. Talk to us about pilot terms.`,
   },
 ]
 
@@ -262,12 +263,18 @@ export default function SchoolsPage() {
         <div className="container mx-auto grid max-w-5xl items-center gap-12 px-6 md:grid-cols-2">
           <div>
             <h2 id="school-pricing" className="text-sm font-medium text-periwinkle">Pricing</h2>
-            <p className="mt-4 text-7xl font-semibold tracking-tight">₹{PRICING.schoolPerChildYear.toLocaleString("en-IN")}</p>
-            <p className="mt-2 text-lg text-white/60">per enrolled child, per year. About ₹4 a day.</p>
+            <p className="mt-4 inline-flex rounded-full bg-sun px-3 py-0.5 text-xs font-bold text-ink">{PRICING.offerLabel}</p>
+            <PriceCut
+              from={PRICING.schoolPerChildYearList}
+              to={PRICING.schoolPerChildYear}
+              theme="dark"
+              size="lg"
+              className="mt-4"
+            />
+            <p className="mt-2 text-lg text-white/60">per enrolled child, per year.</p>
           </div>
           <ul className="space-y-4 text-white/80">
             <li className="border-b border-white/10 pb-4">Families in the programme pay nothing</li>
-            <li className="border-b border-white/10 pb-4">A 500-child school is ₹7.5 lakh a year</li>
             <li className="border-b border-white/10 pb-4">Parent sessions and the Cyber Club kit included</li>
             <li>Ask us about pilot terms</li>
           </ul>

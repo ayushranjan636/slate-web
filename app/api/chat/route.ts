@@ -14,7 +14,7 @@ About SlateMate / eRaksha:
 - It is privacy-first, with no ads and no data selling.
 - SlateMate is an IIT Madras Incubation Cell incubated startup, and a DPIIT Recognized Startup.
 - eRaksha is two apps: eRaksha Parents (on the parent's phone) and eRaksha Kids (on the child's phone). New: one switch blocks YouTube Shorts, Instagram Reels and Snapchat Spotlight without blocking the whole app.
-- Pricing: Free plan (free forever), Premium at ₹349 per month per child, and a Schools plan at ₹1,499 per enrolled child per year. There are no other tiers.
+- Pricing (limited-time launch offer): Free plan (free forever); Premium at ₹199 per month per child (regularly ₹349), or ₹2,101 per year per child with annual billing (an extra 12% off); Schools plan at ₹999 per enrolled child per year (regularly ₹1,499). There are no other tiers.
 - Launch: eRaksha was planned for 14 November 2026 and is coming to Google Play very soon; the team is finishing Google Play review and final testing. Waitlist families get it first. Do not promise a specific date.
 
 Rules:

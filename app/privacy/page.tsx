@@ -184,7 +184,7 @@ export default function PrivacyPolicy() {
                     
                     <div>
                       <h3 className="font-semibold text-foreground mb-2">Payment & Subscription Data</h3>
-                      <p className="text-foreground/70">For parents subscribing to premium features (₹349/month per child via Google Play billing), we record subscription status, transaction identifiers — we do not store sensitive payment card details ourselves.</p>
+                      <p className="text-foreground/70">For parents subscribing to premium features (₹199/month or ₹2,101/year per child during the launch offer, via Google Play billing), we record subscription status, transaction identifiers — we do not store sensitive payment card details ourselves.</p>
                     </div>
                     
                     <div>
