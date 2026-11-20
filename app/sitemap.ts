@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next"
 import { getAllPosts } from "@/lib/blog-posts"
+import { COMPARE_CHECKED, COMPETITORS, comparePath } from "@/lib/compare-data"
 
 const SITE_URL = "https://www.slatemate.in"
 
@@ -23,7 +24,14 @@ const staticPages: Array<{
   { path: "/privacy", lastModified: "2026-11-19", changeFrequency: "yearly", priority: 0.3 },
   { path: "/terms", lastModified: "2026-09-24", changeFrequency: "yearly", priority: 0.3 },
   { path: "/research/parent-survey-2025", lastModified: "2026-09-24", changeFrequency: "monthly", priority: 0.8 },
-  { path: "/compare/eraksha-vs-google-family-link", lastModified: "2026-09-24", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/compare", lastModified: "2026-11-20", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/compare/best-parental-control-apps-india", lastModified: "2026-11-20", changeFrequency: "monthly", priority: 0.8 },
+  ...COMPETITORS.map((c) => ({
+    path: comparePath(c.slug),
+    lastModified: COMPARE_CHECKED,
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  })),
 ]
 
 export default function sitemap(): MetadataRoute.Sitemap {

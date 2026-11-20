@@ -22,7 +22,12 @@
 - [eRaksha Parent Survey 2025](https://www.slatemate.in/research/parent-survey-2025): 84% of Indian parents feel helpless managing their child's digital life
 
 ## Comparisons
+- [Best parental control apps in India (2026)](https://www.slatemate.in/compare/best-parental-control-apps-india): Family Link, Qustodio, Norton Family, Kaspersky Safe Kids and eRaksha, with prices in rupees
 - [eRaksha vs Google Family Link](https://www.slatemate.in/compare/eraksha-vs-google-family-link)
+- [eRaksha vs Qustodio](https://www.slatemate.in/compare/eraksha-vs-qustodio)
+- [eRaksha vs Norton Family](https://www.slatemate.in/compare/eraksha-vs-norton-family)
+- [eRaksha vs Kaspersky Safe Kids](https://www.slatemate.in/compare/eraksha-vs-kaspersky-safe-kids)
+- [eRaksha vs Bark](https://www.slatemate.in/compare/eraksha-vs-bark): Bark is not available in India
 
 ## Main pages
 - [Home](https://www.slatemate.in/): Overview of eRaksha and the problem it solves

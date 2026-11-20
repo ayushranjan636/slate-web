@@ -202,10 +202,18 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/compare/eraksha-vs-google-family-link"
+                  href="/compare"
                   className="text-primary-foreground/70 hover:text-primary-foreground transition-colors"
                 >
-                  eRaksha vs Family Link
+                  Compare apps
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/compare/best-parental-control-apps-india"
+                  className="text-primary-foreground/70 hover:text-primary-foreground transition-colors"
+                >
+                  Best apps in India
                 </Link>
               </li>
             </ul>
