@@ -12,7 +12,7 @@ export const BRAND = {
   product: "eRaksha",
   foundingDate: "2023",
   launchDate: "2026-11-14",
-  launchDateLabel: "very soon on Google Play",
+  launchDateLabel: "live on Google Play (iOS coming soon)",
   email: "info@slatemate.in",
   phone: "+91-90258-67204",
   whatsapp: "919025867204",

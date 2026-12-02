@@ -36,7 +36,7 @@ const picks: Pick[] = [
     price: `Free, or ₹${PRICING.premiumMonthly}/month or ₹${PRICING.premiumAnnual.toLocaleString("en-IN")}/year per child (launch offer)`,
     devices: "Android",
     good: "Hides Shorts and Reels inside YouTube, Instagram, Snapchat, Facebook and X while the rest of each app works. Web filter, app limits, location and SOS. A child-side app with kind block screens, quests and a breather. Never reads messages.",
-    watch: "Android only. Priced per child. Launching on Google Play very soon, so it's newer than the others.",
+    watch: "Android only for now (iOS coming soon). Priced per child. New on Google Play, so it's newer than the others.",
   },
   ...sold.map<Pick>((c) => ({
     name: c.name,

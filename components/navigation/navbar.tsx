@@ -8,7 +8,7 @@ import { motion } from "framer-motion"
 import { Menu, ChevronDown, X, ArrowRight } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
-import { WaitlistModal } from "@/components/modals/waitlist-modal"
+import { ContactModal } from "@/components/modals/contact-modal"
 import { LaunchBanner } from "@/components/sections/launch"
 
 type NavItem = {
@@ -136,15 +136,15 @@ export function Navbar() {
             {/* Right side: CTA + Mobile toggle */}
             <div className="flex items-center gap-2">
               {/* Desktop CTA Button */}
-              <WaitlistModal>
+              <ContactModal>
                 <Button
                   variant="glow"
                   size="sm"
                   className="hidden lg:inline-flex grad-btn text-xs px-4 text-white"
                 >
-                  Join Waitlist <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
+                  Contact us <ArrowRight className="ml-1.5 h-3.5 w-3.5" />
                 </Button>
-              </WaitlistModal>
+              </ContactModal>
 
               {/* Mobile menu toggle */}
               <Button
@@ -220,11 +220,11 @@ export function Navbar() {
             })}
 
             {/* Mobile CTA */}
-            <WaitlistModal>
+            <ContactModal>
               <Button variant="glow" size="lg" className="mt-3 w-full">
-                Join the waitlist <ArrowRight className="ml-2 h-4 w-4" />
+                Contact us <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
-            </WaitlistModal>
+            </ContactModal>
           </nav>
         </div>
       </motion.div>

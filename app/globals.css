@@ -494,3 +494,7 @@
 @keyframes wave-drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 .wave-drift { animation: wave-drift 28s linear infinite; }
 @media (prefers-reduced-motion: reduce) { .wave-drift { animation: none; } }
+
+/* A popup or form dialog is open: hide the cookie banner until it closes */
+body.launch-popup-open [aria-label="Cookie consent"],
+body:has([role="dialog"][data-state="open"]) [aria-label="Cookie consent"] { display: none; }

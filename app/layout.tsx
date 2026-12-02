@@ -14,6 +14,7 @@ import { Analytics } from "@/components/analytics"
 import { Toaster } from "@/components/ui/toaster"
 import { FloatingChatLoader } from "@/components/chatbot/floating-chat-loader"
 import { MobileCtaBar } from "@/components/navigation/mobile-cta-bar"
+import { LaunchPopup } from "@/components/modals/launch-popup"
 import { ORG_ID, SITE_URL, jsonLd, organizationSchema } from "@/lib/seo"
 
 export const viewport: Viewport = {
@@ -145,6 +146,7 @@ export default function RootLayout({
             <Analytics />
           </Suspense>
           <FloatingChatLoader />
+          <LaunchPopup />
           <MobileCtaBar />
           <Toaster />
         </ThemeProvider>

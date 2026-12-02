@@ -2,8 +2,7 @@
 
 import { ArrowRight, Check, School } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { WaitlistModal } from "@/components/modals/waitlist-modal"
-import { PRICING, SCHOOLS_WHATSAPP, inr } from "@/lib/site-config"
+import { LAUNCH, PRICING, SCHOOLS_WHATSAPP, inr } from "@/lib/site-config"
 import { ParticleMorph } from "@/components/motion/particle-morph"
 import { PriceCut } from "@/components/motion/price-cut"
 
@@ -88,7 +87,7 @@ const faqs = [
   {
     question: "When can I start?",
     answer:
-      "eRaksha is coming to Google Play very soon. We planned 14 November 2026 and are taking a few extra days for Google Play review and final testing. Waitlist families get it first.",
+      "Today. eRaksha is live on Google Play: install eRaksha Parents on your phone and eRaksha Kids on your child's Android phone. The iPhone (iOS) version is coming soon.",
   },
   {
     question: "How does per-child pricing work?",
@@ -184,11 +183,11 @@ export function PricingPageContent() {
                         </a>
                       </Button>
                     ) : (
-                      <WaitlistModal>
-                        <Button variant={featured ? "signal" : "glow"} size="lg" className="w-full">
-                          Join the waitlist <ArrowRight className="ml-2 h-4 w-4" />
-                        </Button>
-                      </WaitlistModal>
+                      <Button asChild variant={featured ? "signal" : "glow"} size="lg" className="w-full">
+                        <a href={LAUNCH.playStoreParents} target="_blank" rel="noopener noreferrer">
+                          Get it on Google Play <ArrowRight className="ml-2 h-4 w-4" />
+                        </a>
+                      </Button>
                     )}
                   </div>
                 </div>
@@ -196,7 +195,7 @@ export function PricingPageContent() {
             })}
           </div>
           <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-mute">
-            Prices in Indian rupees. Plans open when eRaksha launches on Google Play.
+            Prices in Indian rupees. eRaksha is free to download on Google Play; iOS is coming soon.
           </p>
         </div>
       </section>

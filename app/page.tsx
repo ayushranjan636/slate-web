@@ -14,14 +14,16 @@ import { ShieldFlow } from "@/components/motion/shield-flow"
 import { ShortsFeed } from "@/components/motion/shorts-feed"
 import { PairingLine } from "@/components/motion/pairing-line"
 import { PARENT_CAN_SEE, PARENT_CANT_SEE } from "@/lib/eraksha-content"
-import { WaitlistModal } from "@/components/modals/waitlist-modal"
+import { ContactModal } from "@/components/modals/contact-modal"
+import { LaunchStatus } from "@/components/sections/launch"
+import { LAUNCH } from "@/lib/site-config"
 import { JsonLd } from "@/components/seo/json-ld"
 import { SITE_URL } from "@/lib/seo"
 
 export const metadata: Metadata = {
   title: { absolute: "SlateMate eRaksha – AI-Powered Child Safety Platform India" },
   description:
-    "eRaksha by SlateMate: two apps, one family. Parents see protection, app rules and weekly patterns without spying; kids get a kind block screen, quests and a chat buddy. Coming to Google Play soon.",
+    "eRaksha by SlateMate: two apps, one family. Parents see protection, app rules and weekly patterns without spying; kids get a kind block screen, quests and a chat buddy. Now on Google Play; iOS coming soon.",
   openGraph: {
     title: "SlateMate | AI-Powered Digital Safety for Children",
     description:
@@ -143,11 +145,11 @@ export default function Home() {
             eRaksha stops what&apos;s harmful, explains every block, and never reads your child&apos;s chats.
           </p>
           <div className="hero-swap mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row" style={{ animationDelay: "800ms" }}>
-            <WaitlistModal>
-              <Button size="lg" className="grad-btn h-12 px-7 text-white">
-                Join the waitlist <ArrowRight className="ml-2 h-4 w-4" />
-              </Button>
-            </WaitlistModal>
+            <Button asChild size="lg" className="grad-btn h-12 px-7 text-white">
+              <a href={LAUNCH.playStoreParents} target="_blank" rel="noopener noreferrer">
+                Get it on Google Play <ArrowRight className="ml-2 h-4 w-4" />
+              </a>
+            </Button>
             <Button asChild variant="outline" size="lg" className="h-12 border-ink/15 bg-white px-7 text-ink hover:border-ink hover:bg-white">
               <a href="#film"><Play className="mr-2 h-4 w-4" /> Watch the film</a>
             </Button>
@@ -286,13 +288,15 @@ export default function Home() {
                 <LogoWaves className="absolute inset-x-0 bottom-0 h-24 opacity-30" />
                 <div className="relative">
                   <p className="text-sm font-medium text-ink/60">For families</p>
-                  <p className="mt-3 text-2xl font-semibold">Coming to Google Play very soon.</p>
-                  <p className="mt-3 text-ink/70">100+ families are already waiting.</p>
-                  <div className="mt-8">
-                    <WaitlistModal>
-                      <Button className="grad-btn text-white">Join the waitlist <ArrowRight className="ml-2 h-4 w-4" /></Button>
-                    </WaitlistModal>
-                  </div>
+                  <p className="mt-3 text-2xl font-semibold">Now live on Google Play.</p>
+                  <p className="mt-3 text-ink/70">Parents app on your phone, Kids app on theirs. iOS is coming soon.</p>
+                  <LaunchStatus tone="light" className="mt-8" />
+                  <p className="mt-5 text-sm text-ink/70">
+                    Questions?{" "}
+                    <ContactModal>
+                      <button type="button" className="font-semibold text-ink underline underline-offset-4">Contact us</button>
+                    </ContactModal>
+                  </p>
                 </div>
               </div>
             </Reveal>

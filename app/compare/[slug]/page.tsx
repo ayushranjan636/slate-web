@@ -113,8 +113,8 @@ export default async function CompareCompetitorPage({ params }: { params: Promis
             <strong>Short answer:</strong> {c.summary}
           </p>
           <p className="mb-12 text-sm text-mute">
-            Last checked <time dateTime={COMPARE_CHECKED}>{COMPARE_CHECKED_LABEL}</time>. eRaksha is launching on
-            Google Play very soon.
+            Last checked <time dateTime={COMPARE_CHECKED}>{COMPARE_CHECKED_LABEL}</time>. eRaksha is live on Google Play
+            (Android); iOS is coming soon.
           </p>
 
           <h2 className="mb-6 text-2xl font-semibold">Feature by feature</h2>

@@ -121,7 +121,7 @@ export function FloatingChat() {
               {messages.length === 0 && (
                 <div className="text-center text-muted-foreground text-sm py-4">
                   <Bot className="h-8 w-8 mx-auto mb-2 opacity-50" />
-                  <p>Hi there! I&apos;m here to answer any questions about eRaksha or help you join the waitlist. How can I help?</p>
+                  <p>Hi there! eRaksha is now live on Google Play. Ask me anything about the apps, or leave a message for our team. How can I help?</p>
                 </div>
               )}
               
@@ -129,7 +129,7 @@ export function FloatingChat() {
                 const textParts = m.parts.filter((part) => part.type === "text" && part.text.trim())
                 const toolParts = m.parts.filter(
                   (part) =>
-                    part.type === "tool-joinWaitlist" && part.state === "output-available"
+                    part.type === "tool-contactUs" && part.state === "output-available"
                 )
 
                 return (
@@ -153,10 +153,10 @@ export function FloatingChat() {
                     )}
 
                     {toolParts.map((part) =>
-                      part.type === "tool-joinWaitlist" && part.state === "output-available" ? (
+                      part.type === "tool-contactUs" && part.state === "output-available" ? (
                         <div key={part.toolCallId} className="flex justify-start">
                           <div className="max-w-[85%] min-w-0 w-full rounded-2xl rounded-tl-sm border border-emerald/20 bg-emerald/10 px-4 py-3 text-xs leading-relaxed text-emerald-700 shadow-sm break-words">
-                            <p className="mb-1 font-semibold">✓ Added to waitlist</p>
+                            <p className="mb-1 font-semibold">✓ Message sent</p>
                             <p>{renderTextWithLinks(String(part.output))}</p>
                           </div>
                         </div>

@@ -7,7 +7,7 @@ const SUGGESTIONS = [
   "Can it block Reels without blocking Instagram?",
   "Will my child know what I can see?",
   "How does it work for schools?",
-  "When does eRaksha launch?",
+  "How do I set up both apps?",
 ]
 
 type AskWindow = Window & { __erakshaAsk?: string }

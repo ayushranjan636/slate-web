@@ -5,13 +5,13 @@
 ## Key facts
 - Product: eRaksha — two Android apps: eRaksha Parents and eRaksha Kids. Web filter, app rules, Shorts & Reels blocking, uninstall lock, location & SOS, kind block screens, quests, and Ted (a chat buddy whose chats stay private)
 - Company: SLATEMATE PRIVATE LIMITED, founded 2023, Chennai, Tamil Nadu, India
-- Launch: coming to Google Play very soon (planned 14 November 2026; finishing Google Play review)
+- Availability: live on Google Play. eRaksha Parents: https://play.google.com/store/apps/details?id=com.slatemate.eraksha_parents · eRaksha Kids: https://play.google.com/store/apps/details?id=com.slatemate.eraksha.child
 - Pricing (limited-time launch offer): Free plan (free forever), Premium at ₹199 per month per child (regularly ₹349) or ₹2,101 per year with annual billing (extra 12% off), Schools at ₹999 per enrolled child per year (regularly ₹1,499)
 - Privacy: no ads, no data selling; designed for India's DPDP Act 2023
 - Audience: parents of children aged 10–16, schools and NGOs in India
 - Contact: info@slatemate.in, +91 90258 67204 (WhatsApp available)
 - Registration: CIN U62090TN2026PTC191373 · DPIIT Recognised Startup DIPP261360
-- Platform: Android 10+ (iOS and web planned)
+- Platform: Android 10+ (iOS coming soon; web planned)
 
 ## Founders
 - Ayush Ranjan — Founder & CEO (IIT Madras Nirmaan fellow)

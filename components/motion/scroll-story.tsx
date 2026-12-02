@@ -6,7 +6,7 @@ import { ArrowRight } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion"
 import { ParticleMorph, type Scene } from "@/components/motion/particle-morph"
-import { WaitlistModal } from "@/components/modals/waitlist-modal"
+import { LAUNCH } from "@/lib/site-config"
 import { Button } from "@/components/ui/button"
 
 const LOGO_BOX = { x: 0.04, y: 0.0, w: 0.92, h: 0.36 }
@@ -24,14 +24,14 @@ const N = SCENES.length
 const KID_WORLD = 4 // chapter where the page turns white
 const MORPH = 0.4 // share of each chapter spent morphing from the previous drawing
 
-type Copy = { tag: string; title: string; accent: string; body: string; extra?: "product" | "waitlist" }
+type Copy = { tag: string; title: string; accent: string; body: string; extra?: "product" | "download" }
 const COPY: Copy[] = [
   { tag: "The family", title: "It starts with", accent: "one phone.", body: "School, friends, games and the whole internet, all on one small screen in your child's hand." },
   { tag: "The feed", title: "And a feed that", accent: "never ends.", body: "Reels and Shorts are built to keep them scrolling. The usual fix is to read their chats. There's a better way." },
   { tag: "The shield", title: "eRaksha stands", accent: "in between.", body: "Raksha Shield checks every request before it loads, in every app and browser. Harmful pages simply stop." },
   { tag: "eRaksha Parents", title: "Know they're safe.", accent: "Without spying.", body: "Protection status, app rules and the week's patterns, on your phone. Never your child's chats." },
   { tag: "eRaksha Kids", title: "Blocked, but", accent: "never scolded.", body: "Every block comes with a reason and something better to do.", extra: "product" },
-  { tag: "Together", title: "Safer, and", accent: "still trusted.", body: "Your child sees exactly what you can see. No hidden screenshots, no reading chats.", extra: "waitlist" },
+  { tag: "Together", title: "Safer, and", accent: "still trusted.", body: "Your child sees exactly what you can see. No hidden screenshots, no reading chats.", extra: "download" },
 ]
 
 /**
@@ -159,13 +159,13 @@ function ChapterCopy({ p, i, copy, dark }: { p: MotionValue<number>; i: number; 
           See every screen <ArrowRight className="h-4 w-4" />
         </Link>
       )}
-      {copy.extra === "waitlist" && (
+      {copy.extra === "download" && (
         <div className="mt-6">
-          <WaitlistModal>
-            <Button size="lg" className="grad-btn h-12 px-7 text-white">
-              Join the waitlist <ArrowRight className="ml-2 h-4 w-4" />
-            </Button>
-          </WaitlistModal>
+          <Button asChild size="lg" className="grad-btn h-12 px-7 text-white">
+            <a href={LAUNCH.playStoreParents} target="_blank" rel="noopener noreferrer">
+              Get it on Google Play <ArrowRight className="ml-2 h-4 w-4" />
+            </a>
+          </Button>
         </div>
       )}
     </motion.div>

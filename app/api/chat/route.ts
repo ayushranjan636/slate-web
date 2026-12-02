@@ -6,7 +6,7 @@ import { getClientIp, rateLimit } from '@/lib/api-guard';
 export const maxDuration = 30;
 
 const systemPrompt = `
-You are the official support assistant for SlateMate and eRaksha. Your goal is to help users understand our product, our mission, and assist them in joining our waitlist.
+You are the official support assistant for SlateMate and eRaksha. Your goal is to help users understand our product, our mission, and help them download the apps or get in touch with the team.
 
 About SlateMate / eRaksha:
 - eRaksha is an AI-powered child digital safety platform created by SlateMate.
@@ -15,13 +15,14 @@ About SlateMate / eRaksha:
 - SlateMate is an IIT Madras Incubation Cell incubated startup, and a DPIIT Recognized Startup.
 - eRaksha is two apps: eRaksha Parents (on the parent's phone) and eRaksha Kids (on the child's phone). New: one switch blocks YouTube Shorts, Instagram Reels and Snapchat Spotlight without blocking the whole app.
 - Pricing (limited-time launch offer): Free plan (free forever); Premium at ₹199 per month per child (regularly ₹349), or ₹2,101 per year per child with annual billing (an extra 12% off); Schools plan at ₹999 per enrolled child per year (regularly ₹1,499). There are no other tiers.
-- Launch: eRaksha was planned for 14 November 2026 and is coming to Google Play very soon; the team is finishing Google Play review and final testing. Waitlist families get it first. Do not promise a specific date.
+- Availability: eRaksha is LIVE on Google Play (Android). Parents install eRaksha Parents on their own phone: https://play.google.com/store/apps/details?id=com.slatemate.eraksha_parents and eRaksha Kids on the child's phone: https://play.google.com/store/apps/details?id=com.slatemate.eraksha.child . Then they pair the two phones with a 6-digit code.
+- iOS (iPhone) is coming soon. Do not promise a date. iPhone users can leave their details with the contactUs tool and the team will let them know.
 
 Rules:
 - Be warm, empathetic, and concise.
-- ONLY answer questions related to SlateMate, eRaksha, digital child safety, parenting in the digital age, and joining the waitlist.
+- ONLY answer questions related to SlateMate, eRaksha, digital child safety, parenting in the digital age, downloading the apps, and contacting the team.
 - If a user asks an unrelated question (e.g., coding help, general knowledge, weather), politely decline and steer the conversation back to how you can help them with eRaksha.
-- If the user wants to join the waitlist, you MUST use the \`joinWaitlist\` tool to collect their information (Name, Email, Phone, City).
+- If the user wants to be contacted, needs help the chat can't give, asks about schools/partnerships, or is on iPhone and wants to know when iOS ships, offer to pass a message to the team. Collect their Name, Email and a short message (Phone is optional), then you MUST use the \`contactUs\` tool.
 `;
 
 export async function POST(req: Request) {
@@ -63,32 +64,31 @@ export async function POST(req: Request) {
     maxOutputTokens: 600,
     messages: await convertToModelMessages(messages),
     tools: {
-      joinWaitlist: tool({
-        description: 'Add a user to the eRaksha waitlist. Use this whenever a user expresses interest in joining the waitlist.',
+      contactUs: tool({
+        description: 'Send a message from the user to the SlateMate team (saved to the contact sheet). Use when the user wants to be contacted or leave a message.',
         inputSchema: z.object({
           name: z.string().describe('The full name of the user'),
-          email: z.string().email().describe('The email address of the user (Gmail preferred)'),
-          phone: z.string().describe('The contact phone number of the user'),
-          city: z.string().describe('The city where the user lives'),
+          email: z.string().email().describe('The email address of the user'),
+          phone: z.string().optional().describe('The contact phone number of the user, if they shared one'),
+          message: z.string().describe("The user's question or message for the team, in their words"),
         }),
-        execute: async ({ name, email, phone, city }) => {
-          // Call the real waitlist API
+        execute: async ({ name, email, phone, message }) => {
           try {
-            const res = await fetch(`${baseUrl}/api/waitlist`, {
+            const res = await fetch(`${baseUrl}/api/contact`, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json', 'x-forwarded-for': clientIp },
-              body: JSON.stringify({ name, email, phone, city }),
+              body: JSON.stringify({ name, email, phone: phone ?? '', role: 'Parent', message, page: 'chatbot' }),
             });
 
             if (!res.ok) {
               const data = await res.json().catch(() => null);
-              return `Could not register ${name}: ${data?.error ?? "unknown error"}. Ask the user to correct the details, or join via the "Join Waiting List" button on the website.`;
+              return `Could not send the message for ${name}: ${data?.error ?? "unknown error"}. Ask the user to correct the details, or use the "Contact us" button on the website.`;
             }
 
-            return `Successfully added ${name} to the waitlist! We will contact them at ${email} soon. They can also join our WhatsApp community at https://chat.whatsapp.com/GPwdAcFrLhzFN69qIvPgV0`;
+            return `Message sent for ${name}. The team will reply to ${email} soon. For a faster answer they can WhatsApp us at https://wa.me/919025867204`;
           } catch {
-            console.error('[Chatbot Waitlist] Failed to call waitlist API');
-            return `The waitlist could not be reached right now, so ${name} was NOT registered. Ask the user to try again shortly or use the "Join Waiting List" button on the website.`;
+            console.error('[Chatbot Contact] Failed to call contact API');
+            return `The message could not be sent right now, so ${name}'s note was NOT delivered. Ask the user to try again shortly, use the "Contact us" button, or email info@slatemate.in.`;
           }
         },
       }),

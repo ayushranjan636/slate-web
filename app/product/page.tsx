@@ -1,7 +1,8 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { ScrollReveal } from "@/components/animations/scroll-reveal"
-import { WaitlistModal } from "@/components/modals/waitlist-modal"
+import { ContactModal } from "@/components/modals/contact-modal"
+import { LaunchStatus } from "@/components/sections/launch"
 import { Button } from "@/components/ui/button"
 import { ArrowRight, Check, X, Lock, MapPin, Trash2, Ban, Server, MessageCircle } from "lucide-react"
 import Image from "next/image"
@@ -10,7 +11,7 @@ import { PhoneShot } from "@/components/brand/phone-shot"
 import { ShortsFeed } from "@/components/motion/shorts-feed"
 import { PairingLine } from "@/components/motion/pairing-line"
 import { PARENT_SCREENS, CHILD_SCREENS, PARENT_CAN_SEE, PARENT_CANT_SEE, SHORTS_POINTS } from "@/lib/eraksha-content"
-import { PRICING } from "@/lib/site-config"
+import { LAUNCH, PRICING } from "@/lib/site-config"
 import { Breadcrumbs, JsonLd } from "@/components/seo/json-ld"
 import { ORG_ID, SITE_URL } from "@/lib/seo"
 import { ParticleMorph } from "@/components/motion/particle-morph"
@@ -86,7 +87,7 @@ const productFaqs = [
   },
   {
     q: "When can I download eRaksha?",
-    a: "Very soon. We planned to launch on 14 November 2026 and are taking a few extra days to finish Google Play review and final testing. Join the waitlist and you'll get it first.",
+    a: "Today. eRaksha is live on Google Play: install eRaksha Parents on your phone and eRaksha Kids on your child's Android phone, then pair them with a 6-digit code. The iPhone (iOS) version is coming soon.",
   },
   {
     q: "Which phones does eRaksha work on?",
@@ -107,16 +108,17 @@ const structuredData = {
       applicationCategory: "LifestyleApplication",
       applicationSubCategory: "Parental control",
       operatingSystem: "Android",
+      installUrl: LAUNCH.playStoreParents,
       inLanguage: "en-IN",
       countriesSupported: "IN",
       offers: [
-        { "@type": "Offer", name: "Free Plan", price: "0", priceCurrency: "INR", availability: "https://schema.org/PreOrder", url: `${SITE_URL}/pricing` },
+        { "@type": "Offer", name: "Free Plan", price: "0", priceCurrency: "INR", availability: "https://schema.org/InStock", url: `${SITE_URL}/pricing` },
         {
           "@type": "Offer",
           name: "Premium Plan",
           price: String(PRICING.premiumMonthly),
           priceCurrency: "INR",
-          availability: "https://schema.org/PreOrder",
+          availability: "https://schema.org/InStock",
           url: `${SITE_URL}/pricing`,
           priceSpecification: { "@type": "UnitPriceSpecification", price: String(PRICING.premiumMonthly), priceCurrency: "INR", unitText: "per month per child", billingDuration: "P1M" },
         },
@@ -125,7 +127,7 @@ const structuredData = {
           name: "Premium Plan (Annual)",
           price: String(PRICING.premiumAnnual),
           priceCurrency: "INR",
-          availability: "https://schema.org/PreOrder",
+          availability: "https://schema.org/InStock",
           url: `${SITE_URL}/pricing`,
           priceSpecification: { "@type": "UnitPriceSpecification", price: String(PRICING.premiumAnnual), priceCurrency: "INR", unitText: "per year per child", billingDuration: "P1Y" },
         },
@@ -178,11 +180,11 @@ export default function ProductPage() {
               set fair rules for every app, switch off Shorts and Reels, and turn every block into a kind moment instead of a fight.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <WaitlistModal>
-                <Button size="lg" className="h-14 bg-white px-8 text-base text-ink hover:bg-sun hover:text-ink">
-                  Join the waitlist <ArrowRight className="ml-2 h-5 w-5" />
-                </Button>
-              </WaitlistModal>
+              <Button asChild size="lg" className="h-14 bg-white px-8 text-base text-ink hover:bg-sun hover:text-ink">
+                <a href={LAUNCH.playStoreParents} target="_blank" rel="noopener noreferrer">
+                  Get it on Google Play <ArrowRight className="ml-2 h-5 w-5" />
+                </a>
+              </Button>
               <Button asChild variant="outline" size="lg" className="h-14 border-white/40 px-7 text-base text-white hover:bg-white hover:text-ink">
                 <a href="/#film">Watch the film</a>
               </Button>
@@ -345,11 +347,12 @@ export default function ProductPage() {
       <section className="relative overflow-hidden bg-ink py-24 text-white">
         <Contour className="pointer-events-none absolute inset-0 h-full w-full" color="#EE8A2A" opacity={0.25} valley={0.45} />
         <div className="container relative mx-auto px-6 text-center">
-          <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">Be first when eRaksha lands on Google Play.</h2>
-          <div className="mt-9 flex flex-col justify-center gap-3 sm:flex-row">
-            <WaitlistModal>
-              <Button size="lg" className="h-14 bg-white px-8 text-base text-ink hover:bg-periwinkle hover:text-white">Join the waitlist <ArrowRight className="ml-2 h-5 w-5" /></Button>
-            </WaitlistModal>
+          <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">Get eRaksha on Google Play.</h2>
+          <LaunchStatus tone="dark" className="mt-9 justify-center" />
+          <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
+            <ContactModal>
+              <Button size="lg" className="h-14 bg-white px-8 text-base text-ink hover:bg-periwinkle hover:text-white">Contact us <ArrowRight className="ml-2 h-5 w-5" /></Button>
+            </ContactModal>
             <Button asChild variant="outline" size="lg" className="h-14 border-white/40 px-7 text-base text-white hover:bg-white hover:text-ink">
               <Link href="https://wa.me/919025867204?text=Hi,%20I%27d%20like%20to%20schedule%20a%20demo%20for%20eRaksha" target="_blank" rel="noopener noreferrer">Book a demo</Link>
             </Button>

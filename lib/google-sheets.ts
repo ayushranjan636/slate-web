@@ -1,4 +1,4 @@
-type SheetName = "waitlist" | "newsletter";
+type SheetName = "waitlist" | "newsletter" | "contact";
 
 type WaitlistPayload = {
   sheet: "waitlist";
@@ -15,7 +15,18 @@ type NewsletterPayload = {
   timestamp: string;
 };
 
-type SheetPayload = WaitlistPayload | NewsletterPayload;
+type ContactPayload = {
+  sheet: "contact";
+  name: string;
+  email: string;
+  phone: string;
+  role: string;
+  message: string;
+  page: string;
+  timestamp: string;
+};
+
+type SheetPayload = WaitlistPayload | NewsletterPayload | ContactPayload;
 
 const GOOGLE_SHEETS_WEB_APP_URL =
   process.env.GOOGLE_SHEETS_WEB_APP_URL ||
@@ -36,6 +47,12 @@ export async function submitToGoogleSheet(payload: SheetPayload) {
 
   if (!response.ok) {
     throw new Error(`Google Sheets request failed with status ${response.status}`);
+  }
+
+  // The Apps Script always answers 200; a failed write comes back as { success: false }.
+  const result = await response.json().catch(() => null);
+  if (result && result.success === false) {
+    throw new Error(`Google Sheets script error: ${result.error ?? "unknown"}`);
   }
 
   return response;
